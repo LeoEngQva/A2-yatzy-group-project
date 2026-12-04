@@ -1,4 +1,4 @@
-# Assignment 2: *the name of your group*
+# Assignment 2: *Group 5*
 
 <!--
 The group's report: 1–2 pages, in your own words. Keep the headings, and replace each comment with your text.
@@ -8,11 +8,12 @@ each phase asks you to note down.
 
 | Member | Part |
 |---|---|
-| *name* | *scoring, game or app* |
-| *name* | |
-| *name* | |
+| *Leo Engkvist Qvarnström* | *TBD scoring, game or app* |
+| *Isak Larsson* | *TBD scoring, game or app* |
+| *Felix Lilja* | *TBD scoring, game or app* |
 
 ## What we found
+
 
 <!--
 Phase 1. The code as you got it: the four layers (scoring, dice, state, user interface) and where in the code each
