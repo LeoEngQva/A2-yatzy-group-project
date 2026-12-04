@@ -14,6 +14,52 @@ each phase asks you to note down.
 
 ## What we found
 
+### When playing
+* We got exactly 63 points in upper section and got no bounus points
+
+* Picking same category looks like it works as intended where the category is locked and tells you to pick another
+
+* Game decides that lowest pair is taking priorty in "one pair" category
+
+* On game over screen cannot quit, new game works
+
+* Can pick "two pair" with 4 of same dice
+
+* Can pick full house with five dice of same faces
+
+### When reading
+* Variable names, in all functions
+
+* Function names, most of them
+
+* Class names?
+
+* If-statements, could be match-case/switch-case
+
+* Line 279 missing "=" to get bounus points when getting exactly 63 points
+
+* Line 227 - 229 can get full house with 5 of same faces
+
+* Line 82 - 96, user interface setup
+
+* Line 107 - 117, user interface setup
+
+* Line 119 - 134, user interface
+
+* Line 136 - 144, State of game
+
+* 149 - 164, the dice
+
+* 166 - 175, the dice
+
+* 177 - 236, scoring
+
+* 238 - 281, mix of state, dice, interface and rules
+
+* 286 - 342, state, interface and scoring
+
+* Its hard to test because each function does too much, we guess a test can get around it by mocking values
+
 
 <!--
 Phase 1. The code as you got it: the four layers (scoring, dice, state, user interface) and where in the code each
