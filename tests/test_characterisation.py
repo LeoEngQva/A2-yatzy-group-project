@@ -3,13 +3,6 @@
 from helper import choose, hold, roll
 
 
-def test_a_roll_scored_as_chance(play):
-    screen = play([1, 2, 3, 4, 5], roll() + choose("Chance"))
-
-    assert screen.scores["Chance"] == "15"
-    assert screen.scores["Total"] == "15"
-    assert screen.status == "Chance: 15 points."
-    assert "Round 2 of 15" in screen.info
 
 
 def test_held_dice_stay_on_the_next_roll(play):
@@ -77,4 +70,69 @@ def test_a_roll_scored_as_one_pair(play):
 
     assert screen.scores["One pair"] == "12"
     assert screen.scores["Total"] == "12"
-    assert screen.stats == "One pair: 12 points."
+    assert screen.status == "One pair: 12 points."
+
+
+def test_a_roll_scored_as_two_pair(play):
+    screen = play([1, 1, 6, 6, 5], roll() + choose("Two pairs"))
+
+    assert screen.scores["Two pairs"] == "14"
+    assert screen.scores["Total"] == "14"
+    assert screen.status == "Two pairs: 14 points."
+
+
+def test_a_roll_scored_as_three_of_a_kind(play):
+    screen = play([1, 1, 6, 6, 6], roll() + choose("Three of a kind"))
+
+    assert screen.scores["Three of a kind"] == "18"
+    assert screen.scores["Total"] == "18"
+    assert screen.status == "Three of a kind: 18 points."
+
+
+def test_a_roll_scored_as_four_of_a_kind(play):
+    screen = play([2, 2, 2, 2, 5], roll() + choose("Four of a kind"))
+
+    assert screen.scores["Four of a kind"] == "8"
+    assert screen.scores["Total"] == "8"
+    assert screen.status == "Four of a kind: 8 points."
+
+
+def test_a_roll_scored_as_small_straight(play):
+    screen = play([1, 2, 3, 4, 5], roll() + choose("Small straight"))
+
+    assert screen.scores["Small straight"] == "15"
+    assert screen.scores["Total"] == "15"
+    assert screen.status == "Small straight: 15 points."
+
+
+def test_a_roll_scored_as_large_straight(play):
+    screen = play([2, 3, 4, 5, 6], roll() + choose("Large straight"))
+
+    assert screen.scores["Large straight"] == "20"
+    assert screen.scores["Total"] == "20"
+    assert screen.status == "Large straight: 20 points."
+
+
+def test_a_roll_scored_as_full_house(play):
+    screen = play([6, 6, 6, 5, 5], roll() + choose("Full house"))
+
+    assert screen.scores["Full house"] == "28"
+    assert screen.scores["Total"] == "28"
+    assert screen.status == "Full house: 28 points."
+
+
+def test_a_roll_scored_as_chance(play):
+    screen = play([1, 2, 3, 4, 5], roll() + choose("Chance"))
+
+    assert screen.scores["Chance"] == "15"
+    assert screen.scores["Total"] == "15"
+    assert screen.status == "Chance: 15 points."
+    assert "Round 2 of 15" in screen.info
+
+
+def test_a_roll_scored_as_yatzy(play):
+    screen = play([6, 6, 6, 6, 6], roll() + choose("Yatzy"))
+
+    assert screen.scores["Yatzy"] == "50"
+    assert screen.scores["Total"] == "50"
+    assert screen.status == "Yatzy: 50 points."
