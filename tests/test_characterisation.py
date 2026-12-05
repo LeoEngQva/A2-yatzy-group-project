@@ -3,8 +3,6 @@
 from helper import choose, hold, roll
 
 
-
-
 def test_held_dice_stay_on_the_next_roll(play):
     screen = play([1, 2, 3, 4, 5, 6, 6, 6], roll() + hold(1, 2) + roll() + choose("Chance"))
 
