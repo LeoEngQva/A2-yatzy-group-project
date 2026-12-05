@@ -70,3 +70,11 @@ def test_a_roll_scored_as_sixes(play):
     assert screen.scores["Total"] == "24"
     assert screen.status == "Sixes: 24 points."
     assert "Round 2 of 15" in screen.info
+
+
+def test_a_roll_scored_as_one_pair(play):
+    screen = play([1, 1, 6, 6, 4], roll() + choose("One pair"))
+
+    assert screen.scores["One pair"] == "12"
+    assert screen.scores["Total"] == "12"
+    assert screen.stats == "One pair: 12 points."
