@@ -1,6 +1,8 @@
 """Characterisation tests: what the game does today, bugs and all, through its user interface."""
 
-from helper import choose, hold, roll
+import pytest
+
+from helper import ROWS, choose, hold, roll
 
 
 def test_held_dice_stay_on_the_next_roll(play):
@@ -63,12 +65,13 @@ def test_a_roll_scored_as_sixes(play):
     assert "Round 2 of 15" in screen.info
 
 
+# This is bugged, should pick the higher pair, sixes in this case but picks ones for two points
 def test_a_roll_scored_as_one_pair(play):
     screen = play([1, 1, 6, 6, 4], roll() + choose("One pair"))
 
-    assert screen.scores["One pair"] == "12"
-    assert screen.scores["Total"] == "12"
-    assert screen.status == "One pair: 12 points."
+    assert screen.scores["One pair"] == "2"
+    assert screen.scores["Total"] == "2"
+    assert screen.status == "One pair: 2 points."
 
 
 def test_a_roll_scored_as_two_pair(play):
@@ -134,3 +137,115 @@ def test_a_roll_scored_as_yatzy(play):
     assert screen.scores["Yatzy"] == "50"
     assert screen.scores["Total"] == "50"
     assert screen.status == "Yatzy: 50 points."
+
+
+def test_a_category_can_not_be_picked_twice(play):
+    screen = play(
+        [6, 6, 6, 6, 6, 5, 5, 5, 5, 5], roll() + choose("Yatzy") + roll() + choose("Yatzy")
+    )
+
+    assert screen.status == "Yatzy is already used. Choose another category."
+
+
+def test_can_not_roll_more_than_three_times(play):
+    screen = play([6, 6, 6, 6, 6, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4], roll() + roll() + roll() + roll())
+
+    assert screen.status == "No rolls left: choose a category and press enter."
+
+
+def test_can_not_hold_after_three_rolls(play):
+    screen = play([6, 6, 6, 6, 6, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4], roll() + roll() + roll() + hold(1))
+
+    assert screen.status == "No rolls left: choose a category."
+
+
+def test_hold_when_no_dice_rolled(play):
+    screen = play([0, 0, 0, 0, 0], hold(1))
+
+    assert screen.status == "Roll the dice first."
+
+
+def test_choose_category_when_no_dice_rolled(play):
+    screen = play([0, 0, 0, 0, 0], choose("Ones"))
+
+    assert screen.status == "Roll the dice first."
+
+
+@pytest.mark.parametrize(
+    ("rolls", "category"),
+    [([1, 1, 1, 3, 4], "Sum"), ([2, 2, 6, 6, 6], "Bonus"), ([3, 3, 3, 4, 4], "Total")],
+)
+def test_can_not_pick_sum(play, rolls, category):
+
+    screen = play(rolls, roll() + choose(category))
+    assert screen.status == "Choose a category, not a sum."
+
+
+def test_that_an_upper_sum_over_63_gives_bonus(play):
+    upper = ROWS[:6]
+
+    rolls = []
+    for i in range(len(upper)):
+        for _ in range(5):
+            rolls.append(i + 1)
+
+    inputs = []
+    for category in upper:
+        inputs.extend(roll() + choose(category))
+    screen = play(rolls, inputs)
+
+    assert screen.scores["Sum"] == "105"
+    assert screen.scores["Bonus"] == "50"
+    assert screen.scores["Total"] == "155"
+
+    # Theres a bug in this part, should give bonus
+
+
+def test_that_an_upper_sum_of_63_gives_bonus(play):
+    upper = ROWS[:6]
+
+    rolls = [1, 1, 2, 2, 2,
+             2, 2, 2, 1, 1,
+             2, 2, 2, 2, 2,
+             3, 3, 3, 3, 3,
+             5, 5, 5, 5, 5,
+             6, 6, 6, 6, 6
+            ]
+    inputs = []
+    for category in upper:
+        inputs.extend(roll() + choose(category))
+
+    screen = play(rolls, inputs)
+
+    assert screen.scores["Sum"] == "63"
+    assert screen.scores["Bonus"] == ""
+
+
+def test_full_game_no_bonus(play):
+    rolls = [1] * 5 * len(ROWS)
+    inputs = []
+    for category in ROWS:
+        inputs.extend(roll() + choose(category))
+
+    screen = play(rolls, inputs)
+
+    assert screen.details == "Upper section: 5   Bonus: no"
+    assert screen.scores["Total"] == "78"
+    assert screen.verdict == "Better luck next time."
+
+
+def test_full_game_with_bonus(play):
+    rolls = []
+    for i in range(6):
+        for _ in range(5):
+            rolls.append(i + 1)
+    rolls.extend([1] * 5 * len(ROWS))
+    inputs = []
+    for category in ROWS:
+        inputs.extend(roll() + choose(category))
+
+    screen = play(rolls, inputs)
+
+    assert screen.details == "Upper section: 105   Bonus: yes, 50 points"
+    assert screen.scores["Total"] == "228"
+    assert screen.verdict == "Good game."
