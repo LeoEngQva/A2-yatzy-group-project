@@ -1,13 +1,41 @@
 #new: a game without a user interface
+import random
+
+from . import scoring
+
 
 class Game:
 
     def __init__(self):
-        super().__init__()
         self.d = [0, 0, 0, 0, 0]
         self.h = [False, False, False, False, False]
         self.r = 3
         self.sc = {}
         self.turn = 1
-        self.msg = ""
 
+    def new_game(self):
+        self.d = [0, 0, 0, 0, 0]
+        self.h = [False, False, False, False, False]
+        self.r = 3
+        self.sc = {}
+        self.turn = 1
+
+    def roll(self):
+        for i in range(5):
+            if not self.h[i]:
+                self.d[i] = random.randint(1, 6)
+        self.r = self.r - 1
+
+    def hold(self, i):
+        self.h[i] = not self.h[i]
+
+    def new_turn(self):
+        self.turn = self.turn + 1
+        self.r = 3
+        self.h = [False, False, False, False, False]
+        self.d = [0, 0, 0, 0, 0]
+
+    def calculate(self, c):
+        p = scoring.calc(c, self.d)
+        self.sc[c] = p
+        return p
