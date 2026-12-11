@@ -68,6 +68,15 @@ the bugs you found by playing and by reading.
 -->
 
 ## How we worked
+We started by playing to game seperatly to see what we could find on our own, then we played the game together and discussed what we had found. We then looked through the code together and discussed what we found inside the code that could and should be improved.
+
+For the tests we decided to keep it simple and only focusing on our understanding of the game rules and write test. We wrote all characterisation tests together as a group and then we split the code into three seperate files ```app.py```, ```scoring.py``` and ```game.py``` and decided who takes responsibility and owns each part.
+
+```scoring.py```: Will hold the rules of the game, it will not hold the state of the game all this does is when a category and a list of dice gets passed to it it will do the calculations and return the points those die give for each category.
+
+```game.py```: This will hold the state of the game, it holds the dice and keeps track of rolls, holds, the scorecard, the different sums, and the bounus points. It will also hold the rules for what a player is allowed to do.
+
+```app.py```: This is the user interface in Textual. It will show the game to the user and does no counting or deciding of its own, it will pass user input into ```game.py``` and get data from ```game.py``` to show to the user.
 
 <!--
 Phases 2–4, in short: the characterisation tests, how you split the code into three parts and what the boundaries
