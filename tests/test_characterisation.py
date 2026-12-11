@@ -2,7 +2,16 @@
 
 import pytest
 
-from helper import ROWS, choose, hold, roll
+from helper import (
+    LOWER_ROLLS_PERFECT,
+    ROWS,
+    ROWS_VALID,
+    UPPER_ROLLS_63,
+    UPPER_ROLLS_PERFECT,
+    choose,
+    hold,
+    roll,
+)
 
 
 def test_held_dice_stay_on_the_next_roll(play):
@@ -204,19 +213,11 @@ def test_that_an_upper_sum_over_63_gives_bonus(play):
 def test_that_an_upper_sum_of_63_gives_bonus(play):
     upper = ROWS[:6]
 
-    rolls = [1, 1, 2, 2, 2,
-             2, 2, 2, 1, 1,
-             2, 2, 2, 2, 2,
-             3, 3, 3, 3, 3,
-             5, 5, 5, 5, 5,
-             6, 6, 6, 6, 6
-            ]
     inputs = []
     for category in upper:
         inputs.extend(roll() + choose(category))
 
-    screen = play(rolls, inputs)
-
+    screen = play(UPPER_ROLLS_63, inputs)
     assert screen.scores["Sum"] == "63"
     assert screen.scores["Bonus"] == ""
 
@@ -231,21 +232,93 @@ def test_full_game_no_bonus(play):
 
     assert screen.details == "Upper section: 5   Bonus: no"
     assert screen.scores["Total"] == "78"
-    assert screen.verdict == "Better luck next time."
 
 
 def test_full_game_with_bonus(play):
-    rolls = []
-    for i in range(6):
-        for _ in range(5):
-            rolls.append(i + 1)
-    rolls.extend([1] * 5 * len(ROWS))
+    rolls = UPPER_ROLLS_PERFECT + [1] * 5 * len(ROWS_VALID)
     inputs = []
-    for category in ROWS:
+    for category in ROWS_VALID:
         inputs.extend(roll() + choose(category))
 
     screen = play(rolls, inputs)
 
     assert screen.details == "Upper section: 105   Bonus: yes, 50 points"
     assert screen.scores["Total"] == "228"
+
+
+def test_full_game_score_of_less_than_150_gives_correct_verdict(play):
+    rolls = [1] * 5 * len(ROWS_VALID)
+    inputs = []
+    for category in ROWS_VALID:
+        inputs.extend(roll() + choose(category))
+
+    screen = play(rolls, inputs)
+
+    assert screen.verdict == "Better luck next time."
+
+
+def test_full_game_score_between_150_200_gives_correct_verdict(play):
+    rolls = UPPER_ROLLS_63 + [2] * 5 * len(ROWS_VALID)
+    inputs = []
+    for category in ROWS_VALID:
+        inputs.extend(roll() + choose(category))
+
+    screen = play(rolls, inputs)
+
+    assert screen.scores["Total"] == "159"
+    assert screen.verdict == "Not bad. The dice were against you."
+
+
+def test_full_game_score_between_200_250_gives_correct_verdict(play):
+    rolls = UPPER_ROLLS_PERFECT + [1] * 5 * len(ROWS_VALID)
+    inputs = []
+    for category in ROWS_VALID:
+        inputs.extend(roll() + choose(category))
+
+    screen = play(rolls, inputs)
+
+    assert screen.scores["Total"] == "228"
     assert screen.verdict == "Good game."
+
+
+def test_full_game_score_between_250_300_gives_correct_verdict(play):
+    rolls = UPPER_ROLLS_63 + LOWER_ROLLS_PERFECT
+    inputs = []
+    for category in ROWS_VALID:
+        inputs.extend(roll() + choose(category))
+
+    screen = play(rolls, inputs)
+
+    assert screen.scores["Total"] == "282"
+    assert screen.verdict == "Very good! The dice liked you."
+
+
+def test_full_game_score_above_300_gives_correct_verdict(play):
+    rolls = UPPER_ROLLS_PERFECT + LOWER_ROLLS_PERFECT
+    inputs = []
+    for category in ROWS_VALID:
+        inputs.extend(roll() + choose(category))
+
+    screen = play(rolls, inputs)
+
+    assert screen.scores["Total"] == "374"
+    assert screen.verdict == "Outstanding! A score for the wall."
+
+
+def test_roll_after_15_rounds_played(play):
+    rolls = UPPER_ROLLS_PERFECT + LOWER_ROLLS_PERFECT
+    inputs = []
+    for category in ROWS_VALID:
+        inputs.extend(roll() + choose(category))
+    inputs.extend(roll())
+    screen = play(rolls, inputs)
+
+    assert screen.info == "Game over"
+
+
+def test_state_of_new_game(play):
+    screen = play([], [])
+    assert screen.dice == [0, 0, 0, 0, 0]
+    assert screen.held == [False, False, False, False, False]
+    assert screen.info == "Round 1 of 15     Rolls ● ● ● "
+    assert screen.status == "Press space to roll the dice."

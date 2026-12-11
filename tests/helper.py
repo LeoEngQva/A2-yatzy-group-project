@@ -39,8 +39,61 @@ ROWS = [
     "Total",
 ]
 
+
+ROWS_VALID = [
+    "Ones",
+    "Twos",
+    "Threes",
+    "Fours",
+    "Fives",
+    "Sixes",
+    "One pair",
+    "Two pairs",
+    "Three of a kind",
+    "Four of a kind",
+    "Small straight",
+    "Large straight",
+    "Full house",
+    "Chance",
+    "Yatzy",
+]
+
 # The parts of the end screen the helper reads, by id.
 END = ["final", "details", "verdict"]
+
+UPPER_ROLLS_63 = [
+    1, 1, 2, 2, 2,
+    2, 2, 2, 1, 1,
+    2, 2, 2, 2, 2,
+    3, 3, 3, 3, 3,
+    5, 5, 5, 5, 5,
+    6, 6, 6, 6, 6,
+    ]
+
+UPPER_ROLLS_PERFECT = [
+    1, 1, 1, 1, 1,
+    2, 2, 2, 2, 2,
+    3, 3, 3, 3, 3,
+    4, 4, 4, 4, 4,
+    5, 5, 5, 5, 5,
+    6, 6, 6, 6, 6,
+    ]
+
+LOWER_ROLLS_PERFECT = [
+    6, 6, 6, 6, 6,
+    6, 6, 5, 5, 6,
+    6, 6, 6, 1, 1,
+    6, 6, 6, 6, 1,
+    1, 2, 3, 4, 5,
+    2, 3, 4, 5, 6,
+    6, 6, 6, 5, 5,
+    6, 6, 6, 6, 6,
+    1, 1, 1, 1, 1
+]
+
+
+
+
 
 
 @dataclass
