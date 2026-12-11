@@ -9,7 +9,7 @@ from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
 from textual.widgets import DataTable, Footer, Header, Static
 
-from . import scoring
+from . import game, scoring
 
 # the categories
 
@@ -81,13 +81,7 @@ class YatzyApp(App):
     ]
 
     def __init__(self):
-        super().__init__()
-        self.d = [0, 0, 0, 0, 0]
-        self.h = [False, False, False, False, False]
-        self.r = 3
-        self.sc = {}
-        self.turn = 1
-        self.msg = ""
+        self.game = game.Game()
 
     def compose(self) -> ComposeResult:
         yield Header()
@@ -158,7 +152,6 @@ class YatzyApp(App):
             self.h[i] = not self.h[i]
             self.msg = ""
         self.show()
-
 
     def action_score(self):  # noqa: C901
         t = self.query_one(DataTable)
