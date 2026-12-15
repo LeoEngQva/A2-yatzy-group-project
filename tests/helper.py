@@ -68,7 +68,7 @@ UPPER_ROLLS_63 = [
     3, 3, 3, 3, 3,
     5, 5, 5, 5, 5,
     6, 6, 6, 6, 6,
-    ]
+    ]  # fmt: skip
 
 UPPER_ROLLS_PERFECT = [
     1, 1, 1, 1, 1,
@@ -77,7 +77,7 @@ UPPER_ROLLS_PERFECT = [
     4, 4, 4, 4, 4,
     5, 5, 5, 5, 5,
     6, 6, 6, 6, 6,
-    ]
+    ]  # fmt: skip
 
 LOWER_ROLLS_PERFECT = [
     6, 6, 6, 6, 6,
@@ -89,11 +89,7 @@ LOWER_ROLLS_PERFECT = [
     6, 6, 6, 5, 5,
     6, 6, 6, 6, 6,
     1, 1, 1, 1, 1
-]
-
-
-
-
+]  # fmt: skip
 
 
 @dataclass
