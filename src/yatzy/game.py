@@ -1,11 +1,10 @@
-#new: a game without a user interface
+# new: a game without a user interface
 import random
 
 from . import scoring
 
 
 class Game:
-
     def __init__(self):
         self.d = [0, 0, 0, 0, 0]
         self.h = [False, False, False, False, False]
@@ -21,10 +20,19 @@ class Game:
         self.turn = 1
 
     def roll(self):
+        if self.r == 0:
+            return "No rolls left: choose a category and press enter."
+        if self.turn > 15:
+            return
         for i in range(5):
             if not self.h[i]:
                 self.d[i] = random.randint(1, 6)
         self.r = self.r - 1
+
+        if self.r == 0:
+            return "Choose a category and press enter."
+
+        return "Hold dice with 1-5 and roll again, or score."
 
     def hold(self, i):
         self.h[i] = not self.h[i]
