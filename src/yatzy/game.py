@@ -18,6 +18,12 @@ class Game:
         self.r = 3
         self.sc = {}
         self.turn = 1
+        
+    def new_turn(self):
+        self.turn = self.turn + 1
+        self.r = 3
+        self.h = [False, False, False, False, False]
+        self.d = [0, 0, 0, 0, 0]
 
     def roll(self):
         if self.r == 0:
@@ -35,13 +41,15 @@ class Game:
         return "Hold dice with 1-5 and roll again, or score."
 
     def hold(self, i):
-        self.h[i] = not self.h[i]
+        # you can only hold after the first roll
+        if self.r == 3:
+            return "Roll the dice first."
+        elif self.r == 0:
+            return "No rolls left: choose a category."
+        else:
+            self.h[i] = not self.h[i]
+            return ""
 
-    def new_turn(self):
-        self.turn = self.turn + 1
-        self.r = 3
-        self.h = [False, False, False, False, False]
-        self.d = [0, 0, 0, 0, 0]
 
     def calculate(self, c):
         p = scoring.calc(c, self.d)

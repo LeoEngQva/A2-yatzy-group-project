@@ -129,13 +129,9 @@ class YatzyApp(App):
 
     def action_hold(self, i):
         # you can only hold after the first roll
-        if self.game.r == 3:
-            self.msg = "Roll the dice first."
-        elif self.game.r == 0:
-            self.msg = "No rolls left: choose a category."
-        else:
-            self.game.hold(i)
-            self.msg = ""
+        
+        self.msg = self.game.hold(i)
+            
         self.show()
 
     def action_score(self):  # noqa: C901
