@@ -322,3 +322,27 @@ def test_state_of_new_game(play):
     assert screen.held == [False, False, False, False, False]
     assert screen.info == "Round 1 of 15     Rolls ● ● ● "
     assert screen.status == "Press space to roll the dice."
+
+
+def test_new_game_creates_new_game(play):
+    screen = play([1, 1, 1, 1, 1], roll() + choose("Ones") + ["n"])
+
+    assert screen.dice == [0, 0, 0, 0, 0]
+    assert screen.held == [False, False, False, False, False]
+    assert screen.info == "Round 1 of 15     Rolls ● ● ● "
+    assert screen.status == "A new game. Press space to roll the dice."
+    assert screen.scores["Total"] == "0"
+    assert screen.scores["Ones"] == ""
+
+
+def test_can_sacrifice_rolls(play):
+    screen = play([1, 1, 1, 1, 1], roll() + choose("Twos"))
+
+    assert screen.status == "Twos: 0 points. A sacrifice."
+    assert screen.scores["Twos"] == "0"
+
+
+def test_held_dice_can_be_released(play):
+    screen = play([1, 2, 3, 4, 5, 6, 6, 6, 6, 6], roll() + hold(1) + hold(1) + roll())
+
+    assert screen.dice == [6, 6, 6, 6, 6]
