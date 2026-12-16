@@ -18,7 +18,7 @@ class Game:
         self.r = 3
         self.sc = {}
         self.turn = 1
-        
+
     def new_turn(self):
         self.turn = self.turn + 1
         self.r = 3
@@ -28,8 +28,8 @@ class Game:
     def roll(self):
         if self.r == 0:
             return "No rolls left: choose a category and press enter."
-        if self.turn > 15:
-            return
+        # if self.turn > 15:
+        #     return
         for i in range(5):
             if not self.h[i]:
                 self.d[i] = random.randint(1, 6)
@@ -50,6 +50,17 @@ class Game:
             self.h[i] = not self.h[i]
             return ""
 
+    def decide_bonus(self):
+        u = 0
+        for x in scoring.categories[:6]:
+            u = u + self.sc[x]
+        tot = 0
+        for x in self.sc:
+            tot = tot + self.sc[x]
+        # bonus if 63 or more
+        if u > 63:
+            tot = tot + 50
+        return tot, u, u > 63
 
     def calculate(self, c):
         p = scoring.calc(c, self.d)

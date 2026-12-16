@@ -129,9 +129,9 @@ class YatzyApp(App):
 
     def action_hold(self, i):
         # you can only hold after the first roll
-        
+
         self.msg = self.game.hold(i)
-            
+
         self.show()
 
     def action_score(self):  # noqa: C901
@@ -164,16 +164,8 @@ class YatzyApp(App):
         self.game.new_turn()
         self.show()
         if self.game.turn > 15:
-            u = 0
-            for x in scoring.categories[:6]:
-                u = u + self.game.sc[x]
-            tot = 0
-            for x in self.game.sc:
-                tot = tot + self.game.sc[x]
-            # bonus if 63 or more
-            if u > 63:
-                tot = tot + 50
-            self.push_screen(EndScreen(tot, u, u > 63))
+            tot, u, bonus = self.game.decide_bonus()
+            self.push_screen(EndScreen(tot, u, bonus))
 
     def on_data_table_row_selected(self, event):
         self.action_score()
