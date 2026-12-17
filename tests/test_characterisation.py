@@ -19,7 +19,7 @@ def test_held_dice_stay_on_the_next_roll(play):
 
     assert screen.scores["Chance"] == "21"
 
-# Testing rolls as Ones --------------------------------------------------------------------------
+# Testing rolls as Ones ----------------------------------------------------------------------------
 @pytest.mark.parametrize(
     ("rolls", "expected", "status", "info"),
     [
@@ -44,25 +44,60 @@ def test_a_roll_scored_as_ones(play, rolls, expected, status, info):
     assert screen.scores["Total"] == expected
     assert screen.status == status
     assert screen.info == info
-# -----------------------------------------------------------------------------------------------
+# --------------------------------------------------------------------------------------------------
 
+# Testing rolls as Twos ----------------------------------------------------------------------------
+@pytest.mark.parametrize(
+        ("rolls", "expected", "status", "info"),
+        [
+            ([2, 2, 2, 2, 2], "10", "Twos: 10 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([2, 2, 2, 2, 3], "8", "Twos: 8 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([2, 2, 2, 3, 4], "6", "Twos: 6 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([2, 2, 3, 4, 5], "4", "Twos: 4 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([2, 3, 4, 5, 6], "2", "Twos: 2 points.", "Round 2 of 15     Rolls ● ● ● "),
+        ],
+        ids=(
+            "rolls_with_5_twos",
+            "rolls_with_4_twos",
+            "rolls_with_3_twos",
+            "rolls_with_2_twos",
+            "rolls_with_1_twos",
+        )
+)
+def test_a_roll_scored_as_twos(play, rolls, expected, status, info):
+    screen = play(rolls, roll() + choose("Twos"))
 
-def test_a_roll_scored_as_twos(play):
-    screen = play([1, 2, 1, 3, 2], roll() + choose("Twos"))
+    assert screen.scores["Twos"] == expected
+    assert screen.scores["Total"] == expected
+    assert screen.status == status
+    assert screen.info == info
+# --------------------------------------------------------------------------------------------------
 
-    assert screen.scores["Twos"] == "4"
-    assert screen.scores["Total"] == "4"
-    assert screen.status == "Twos: 4 points."
-    assert "Round 2 of 15" in screen.info
+# Testing rolls as Threes --------------------------------------------------------------------------
+@pytest.mark.parametrize(
+        ("rolls", "expected", "status", "info"),
+        [
+            ([3, 3, 3, 3, 3], "15", "Threes: 15 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([3, 3, 3, 3, 4], "12", "Threes: 12 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([3, 3, 3, 4, 5], "9", "Threes: 9 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([3, 3, 4, 5, 6], "6", "Threes: 6 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([3, 2, 4, 5, 6], "3", "Threes: 3 points.", "Round 2 of 15     Rolls ● ● ● "),
+        ],
+        ids=(
+            "rolls_with_5_threes",
+            "rolls_with_4_threes",
+            "rolls_with_3_threes",
+            "rolls_with_2_threes",
+            "rolls_with_1_threes",
+        )
+)
+def test_a_roll_scored_as_threes(play, rolls, expected, status, info):
+    screen = play(rolls, roll() + choose("Threes"))
 
-
-def test_a_roll_scored_as_threes(play):
-    screen = play([1, 1, 1, 3, 3], roll() + choose("Threes"))
-
-    assert screen.scores["Threes"] == "6"
-    assert screen.scores["Total"] == "6"
-    assert screen.status == "Threes: 6 points."
-    assert "Round 2 of 15" in screen.info
+    assert screen.scores["Threes"] == expected
+    assert screen.scores["Total"] == expected
+    assert screen.status == status
+    assert screen.info == info
 
 
 def test_a_roll_scored_as_fours(play):
