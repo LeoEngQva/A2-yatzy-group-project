@@ -8,9 +8,9 @@ each phase asks you to note down.
 
 | Member | Part |
 |---|---|
-| *Leo Engkvist Qvarnström* | *TBD scoring, game or app* |
-| *Isak Larsson* | *TBD scoring, game or app* |
-| *Felix Lilja* | *TBD scoring, game or app* |
+| *Leo Engkvist Qvarnström* | *app* |
+| *Isak Larsson* | *scoring* |
+| *Felix Lilja* | *game* |
 
 ## What we found
 
