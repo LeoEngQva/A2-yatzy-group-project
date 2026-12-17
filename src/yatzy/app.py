@@ -169,28 +169,24 @@ class YatzyApp(App):
             w.update(txt)
             w.set_class(dice_held, "held")
         t = self.query_one(DataTable)
-        u = 0
-        tot = 0
+        tot, u, bonus = self.game.decide_bonus()
         for c in scoring.categories:
-            if c in self.game.sc:
-                t.update_cell(c, "score", Text(str(self.game.sc[c]), style="bold"))
+            has_rolled, current_dice, score, category_used = self.game.current_state(c)
+            if category_used:
+                t.update_cell(c, "score", Text(str(score[c]), style="bold"))
                 t.update_cell(c, "possible", "")
-                tot = tot + self.game.sc[c]
-                if c in scoring.categories[:6]:
-                    u = u + self.game.sc[c]
             else:
                 t.update_cell(c, "score", "")
-                if self.game.r < 3:
-                    p = scoring.calc(c, self.game.d)
+                if has_rolled:
+                    p = scoring.calc(c, current_dice)
                     t.update_cell(c, "possible", Text(str(p), style="green" if p > 0 else "grey50"))
                 else:
                     t.update_cell(c, "possible", "")
 
         t.update_cell("Sum", "score", Text(str(u), style="bold"))
         t.update_cell("Sum", "possible", Text(str(u) + "/63", style="grey50"))
-        if u > 63:
+        if bonus:
             t.update_cell("Bonus", "score", Text("50", style="bold green"))
-            tot = tot + 50
         else:
             t.update_cell("Bonus", "score", "")
         t.update_cell("Total", "score", Text(str(tot), style="bold yellow"))

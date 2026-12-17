@@ -53,7 +53,8 @@ class Game:
     def decide_bonus(self):
         u = 0
         for x in scoring.categories[:6]:
-            u = u + self.sc[x]
+            if x in self.sc:
+                u = u + self.sc[x]
         tot = 0
         for x in self.sc:
             tot = tot + self.sc[x]
@@ -91,3 +92,6 @@ class Game:
 
     def dice_state(self, i):
         return self.h[i], self.d[i] == 0, self.d[i]
+
+    def current_state(self, c):
+        return self.r < 3, self.d, self.sc, c in self.sc
