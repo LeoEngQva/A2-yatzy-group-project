@@ -77,7 +77,7 @@ class Game:
             category = scoring.categories[row - 2]
         if self.rolls == 3:
             return "Roll the dice first."
-        if category in self.sc:
+        if category in self.scores:
             return category + " is already used. Choose another category."
         points = self.calculate(category)
         self.scores[category] = points
@@ -95,4 +95,3 @@ class Game:
 
     def current_state(self, category):
         return self.rolls < 3, self.scores, category in self.scores
-
