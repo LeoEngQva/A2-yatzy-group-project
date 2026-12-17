@@ -29,7 +29,7 @@ def test_held_dice_stay_on_the_next_roll(play):
         ([1, 1, 2, 3, 4], "2", "Ones: 2 points.", "Round 2 of 15     Rolls ● ● ● "),
         ([1, 2, 3, 4, 5], "1", "Ones: 1 points.", "Round 2 of 15     Rolls ● ● ● "),
     ],
-    ids=(
+    ids=( # Names of the tests in the terminal
         "rolls_with_5_ones",
         "rolls_with_4_ones",
         "rolls_with_3_ones",
@@ -45,6 +45,7 @@ def test_a_roll_scored_as_ones(play, rolls, expected, status, info):
     assert screen.status == status
     assert screen.info == info
 # --------------------------------------------------------------------------------------------------
+
 
 # Testing rolls as Twos ----------------------------------------------------------------------------
 @pytest.mark.parametrize(
@@ -73,6 +74,7 @@ def test_a_roll_scored_as_twos(play, rolls, expected, status, info):
     assert screen.info == info
 # --------------------------------------------------------------------------------------------------
 
+
 # Testing rolls as Threes --------------------------------------------------------------------------
 @pytest.mark.parametrize(
         ("rolls", "expected", "status", "info"),
@@ -98,33 +100,91 @@ def test_a_roll_scored_as_threes(play, rolls, expected, status, info):
     assert screen.scores["Total"] == expected
     assert screen.status == status
     assert screen.info == info
+# --------------------------------------------------------------------------------------------------
 
 
-def test_a_roll_scored_as_fours(play):
-    screen = play([4, 4, 4, 3, 5], roll() + choose("Fours"))
+# Testing rolls as Fours ---------------------------------------------------------------------------
+@pytest.mark.parametrize(
+        ("rolls", "expected", "status", "info"),
+        [
+            ([4, 4, 4, 4, 4], "20", "Fours: 20 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([4, 4, 4, 4, 5], "16", "Fours: 16 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([4, 4, 4, 5, 6], "12", "Fours: 12 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([4, 4, 5, 6, 1], "8", "Fours: 8 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([4, 5, 6, 1, 2], "4", "Fours: 4 points.", "Round 2 of 15     Rolls ● ● ● "),
+        ],
+        ids=(
+            "rolls_with_5_fours",
+            "rolls_with_4_fours",
+            "rolls_with_3_fours",
+            "rolls_with_2_fours",
+            "rolls_with_1_fours",
+        )
+)
+def test_a_roll_scored_as_fours(play, rolls, expected, status, info):
+    screen = play(rolls, roll() + choose("Fours"))
 
-    assert screen.scores["Fours"] == "12"
-    assert screen.scores["Total"] == "12"
-    assert screen.status == "Fours: 12 points."
-    assert "Round 2 of 15" in screen.info
+    assert screen.scores["Fours"] == expected
+    assert screen.scores["Total"] == expected
+    assert screen.status == status
+    assert screen.info == info
+# --------------------------------------------------------------------------------------------------
 
 
-def test_a_roll_scored_as_fives(play):
-    screen = play([1, 1, 1, 5, 5], roll() + choose("Fives"))
+# Testing rolls as Fives ---------------------------------------------------------------------------
+@pytest.mark.parametrize(
+        ("rolls", "expected", "status", "info"),
+        [
+            ([5, 5, 5, 5, 5], "25", "Fives: 25 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([5, 5, 5, 5, 6], "20", "Fives: 20 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([5, 5, 5, 6, 1], "15", "Fives: 15 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([5, 5, 6, 1, 2], "10", "Fives: 10 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([5, 6, 1, 2, 3], "5", "Fives: 5 points.", "Round 2 of 15     Rolls ● ● ● "),
+        ],
+        ids=(
+            "rolls_with_5_fives",
+            "rolls_with_4_fives",
+            "rolls_with_3_fives",
+            "rolls_with_2_fives",
+            "rolls_with_1_fives",
+        )
+)
+def test_a_roll_scored_as_fives(play, rolls, expected, status, info):
+    screen = play(rolls, roll() + choose("Fives"))
 
-    assert screen.scores["Fives"] == "10"
-    assert screen.scores["Total"] == "10"
-    assert screen.status == "Fives: 10 points."
-    assert "Round 2 of 15" in screen.info
+    assert screen.scores["Fives"] == expected
+    assert screen.scores["Total"] == expected
+    assert screen.status == status
+    assert screen.info == info
+# --------------------------------------------------------------------------------------------------
 
 
-def test_a_roll_scored_as_sixes(play):
-    screen = play([1, 6, 6, 6, 6], roll() + choose("Sixes"))
+# Testing rolls as Sixes ---------------------------------------------------------------------------
+@pytest.mark.parametrize(
+        ("rolls", "expected", "status", "info"),
+        [
+            ([6, 6, 6, 6, 6], "30", "Sixes: 30 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([6, 6, 6, 6, 1], "24", "Sixes: 24 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([6, 6, 6, 1, 2], "18", "Sixes: 18 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([6, 6, 1, 2, 3], "12", "Sixes: 12 points.", "Round 2 of 15     Rolls ● ● ● "),
+            ([6, 1, 2, 3, 4], "6", "Sixes: 6 points.", "Round 2 of 15     Rolls ● ● ● "),
+        ],
+        ids=(
+            "rolls_with_5_sixes",
+            "rolls_with_4_sixes",
+            "rolls_with_3_sixes",
+            "rolls_with_2_sixes",
+            "rolls_with_1_sixes",
+        )
+)
+def test_a_roll_scored_as_sixes(play, rolls, expected, status, info):
+    screen = play(rolls, roll() + choose("Sixes"))
 
-    assert screen.scores["Sixes"] == "24"
-    assert screen.scores["Total"] == "24"
-    assert screen.status == "Sixes: 24 points."
-    assert "Round 2 of 15" in screen.info
+    assert screen.scores["Sixes"] == expected
+    assert screen.scores["Total"] == expected
+    assert screen.status == status
+    assert screen.info == info
+# --------------------------------------------------------------------------------------------------
 
 
 # This is bugged, should pick the higher pair, sixes in this case but picks ones for two points
