@@ -227,9 +227,3 @@ class YatzyApp(App):
             )
         self.query_one("#info", Static).update(info)
         self.query_one("#status", Static).update(self.msg)
-
-    def old_bonus(self):
-        u = 0
-        for c in scoring.categories[:6]:
-            u = u + self.game.sc.get(c, 0)
-        return u >= 63 and 50 or 0
