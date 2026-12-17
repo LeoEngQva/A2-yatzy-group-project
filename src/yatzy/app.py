@@ -151,22 +151,23 @@ class YatzyApp(App):
         for i in range(5):
             w = self.query_one("#die" + str(i), Static)
             txt = Text()
-            if self.game.h[i]:
+            dice_held, dice_zero, dice_value = self.game.dice_state(i)
+            if dice_held:
                 st = "bold yellow"
-            elif self.game.d[i] == 0:
+            elif dice_zero == 0:
                 st = "grey50"
             else:
                 st = "bold white"
             txt.append("╭─────────╮\n", style=st)
-            for line in faces[self.game.d[i]]:
+            for line in faces[dice_value]:
                 txt.append("│" + line + "│\n", style=st)
             txt.append("╰─────────╯\n", style=st)
-            if self.game.h[i]:
+            if dice_held:
                 txt.append("   HELD    ", style="bold black on yellow")
             else:
                 txt.append("     " + str(i + 1) + "     ", style="grey50")
             w.update(txt)
-            w.set_class(self.game.h[i], "held")
+            w.set_class(dice_held, "held")
         t = self.query_one(DataTable)
         u = 0
         tot = 0
@@ -184,6 +185,7 @@ class YatzyApp(App):
                     t.update_cell(c, "possible", Text(str(p), style="green" if p > 0 else "grey50"))
                 else:
                     t.update_cell(c, "possible", "")
+
         t.update_cell("Sum", "score", Text(str(u), style="bold"))
         t.update_cell("Sum", "possible", Text(str(u) + "/63", style="grey50"))
         if u > 63:

@@ -88,3 +88,6 @@ class Game:
 
     def is_game_over(self):
         return self.turn > 15
+
+    def dice_state(self, i):
+        return self.h[i], self.d[i] == 0, self.d[i]
