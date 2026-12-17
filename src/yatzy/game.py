@@ -65,7 +65,6 @@ class Game:
 
     def calculate(self, c):
         p = scoring.calc(c, self.d)
-        self.sc[c] = p
         return p
 
     def score(self, row):
@@ -81,6 +80,7 @@ class Game:
         if c in self.sc:
             return c + " is already used. Choose another category."
         p = self.calculate(c)
+        self.sc[c] = p
         self.new_turn()
         if p == 0:
             return c + ": 0 points. A sacrifice."
@@ -94,4 +94,5 @@ class Game:
         return self.h[i], self.d[i] == 0, self.d[i]
 
     def current_state(self, c):
-        return self.r < 3, self.d, self.sc, c in self.sc
+        return self.r < 3, self.sc, c in self.sc
+

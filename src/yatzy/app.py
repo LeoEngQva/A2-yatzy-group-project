@@ -122,16 +122,12 @@ class YatzyApp(App):
         self.new_game()
 
     def action_roll(self):
-
         self.msg = self.game.roll()
-
         self.show()
 
     def action_hold(self, i):
         # you can only hold after the first roll
-
         self.msg = self.game.hold(i)
-
         self.show()
 
     def action_score(self):  # noqa: C901
@@ -171,14 +167,14 @@ class YatzyApp(App):
         t = self.query_one(DataTable)
         tot, u, bonus = self.game.decide_bonus()
         for c in scoring.categories:
-            has_rolled, current_dice, score, category_used = self.game.current_state(c)
+            has_rolled, score, category_used = self.game.current_state(c)
             if category_used:
                 t.update_cell(c, "score", Text(str(score[c]), style="bold"))
                 t.update_cell(c, "possible", "")
             else:
                 t.update_cell(c, "score", "")
                 if has_rolled:
-                    p = scoring.calc(c, current_dice)
+                    p = self.game.calculate(c)
                     t.update_cell(c, "possible", Text(str(p), style="green" if p > 0 else "grey50"))
                 else:
                     t.update_cell(c, "possible", "")
@@ -190,7 +186,7 @@ class YatzyApp(App):
         else:
             t.update_cell("Bonus", "score", "")
         t.update_cell("Total", "score", Text(str(tot), style="bold yellow"))
-        if self.game.turn > 15:
+        if self.game.is_game_over():
             info = "Game over"
         else:
             info = (
