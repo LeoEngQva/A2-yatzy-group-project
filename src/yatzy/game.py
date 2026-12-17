@@ -6,93 +6,93 @@ from . import scoring
 
 class Game:
     def __init__(self):
-        self.d = [0, 0, 0, 0, 0]
-        self.h = [False, False, False, False, False]
-        self.r = 3
-        self.sc = {}
+        self.dice = [0, 0, 0, 0, 0]
+        self.held = [False, False, False, False, False]
+        self.rolls = 3
+        self.scores = {}
         self.turn = 1
 
     def new_game(self):
-        self.d = [0, 0, 0, 0, 0]
-        self.h = [False, False, False, False, False]
-        self.r = 3
-        self.sc = {}
+        self.dice = [0, 0, 0, 0, 0]
+        self.held = [False, False, False, False, False]
+        self.rolls = 3
+        self.scores = {}
         self.turn = 1
 
     def new_turn(self):
         self.turn = self.turn + 1
-        self.r = 3
-        self.h = [False, False, False, False, False]
-        self.d = [0, 0, 0, 0, 0]
+        self.rolls = 3
+        self.held = [False, False, False, False, False]
+        self.dice = [0, 0, 0, 0, 0]
 
     def roll(self):
-        if self.r == 0:
+        if self.rolls == 0:
             return "No rolls left: choose a category and press enter."
         # if self.turn > 15:
         #     return
         for i in range(5):
-            if not self.h[i]:
-                self.d[i] = random.randint(1, 6)
-        self.r = self.r - 1
+            if not self.held[i]:
+                self.dice[i] = random.randint(1, 6)
+        self.rolls = self.rolls - 1
 
-        if self.r == 0:
+        if self.rolls == 0:
             return "Choose a category and press enter."
 
         return "Hold dice with 1-5 and roll again, or score."
 
     def hold(self, i):
         # you can only hold after the first roll
-        if self.r == 3:
+        if self.rolls == 3:
             return "Roll the dice first."
-        elif self.r == 0:
+        elif self.rolls == 0:
             return "No rolls left: choose a category."
         else:
-            self.h[i] = not self.h[i]
+            self.held[i] = not self.held[i]
             return ""
 
     def decide_bonus(self):
-        u = 0
-        for x in scoring.categories[:6]:
-            if x in self.sc:
-                u = u + self.sc[x]
-        tot = 0
-        for x in self.sc:
-            tot = tot + self.sc[x]
+        upper = 0
+        for category in scoring.categories[:6]:
+            if category in self.scores:
+                upper = upper + self.scores[category]
+        total = 0
+        for category in self.scores:
+            total = total + self.scores[category]
         # bonus if 63 or more
-        if u > 63:
-            tot = tot + 50
-        return tot, u, u > 63
+        if upper > 63:
+            total = total + 50
+        return total, upper, upper > 63
 
-    def calculate(self, c):
-        p = scoring.calc(c, self.d)
-        return p
+    def calculate(self, category):
+        points = scoring.score(category, self.dice)
+        return points
 
     def score(self, row):
-        c = scoring.categories[0]
+        category = scoring.categories[0]
         if row < 6:
-            c = scoring.categories[row]
+            category = scoring.categories[row]
         elif row == 6 or row == 7 or row == 17:
             return "Choose a category, not a sum."
         else:
-            c = scoring.categories[row - 2]
-        if self.r == 3:
+            category = scoring.categories[row - 2]
+        if self.rolls == 3:
             return "Roll the dice first."
-        if c in self.sc:
-            return c + " is already used. Choose another category."
-        p = self.calculate(c)
-        self.sc[c] = p
+        if category in self.sc:
+            return category + " is already used. Choose another category."
+        points = self.calculate(category)
+        self.scores[category] = points
         self.new_turn()
-        if p == 0:
-            return c + ": 0 points. A sacrifice."
+        if points == 0:
+            return category + ": 0 points. A sacrifice."
         else:
-            return c + ": " + str(p) + " points."
+            return category + ": " + str(points) + " points."
 
     def is_game_over(self):
         return self.turn > 15
 
     def dice_state(self, i):
-        return self.h[i], self.d[i] == 0, self.d[i]
+        return self.held[i], self.dice[i] == 0, self.dice[i]
 
-    def current_state(self, c):
-        return self.r < 3, self.sc, c in self.sc
+    def current_state(self, category):
+        return self.rolls < 3, self.scores, category in self.scores
 
