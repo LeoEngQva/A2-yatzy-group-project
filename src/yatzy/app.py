@@ -136,34 +136,11 @@ class YatzyApp(App):
 
     def action_score(self):  # noqa: C901
         t = self.query_one(DataTable)
-        c = scoring.categories[0]
         row = t.cursor_row
         # the rows Sum and Bonus are between the sections
-        if row < 6:
-            c = scoring.categories[row]
-        elif row == 6 or row == 7 or row == 17:
-            self.msg = "Choose a category, not a sum."
-            self.show()
-            return
-        else:
-            c = scoring.categories[row - 2]
-        if self.game.r == 3:
-            self.msg = "Roll the dice first."
-            self.show()
-            return
-        if c in self.game.sc:
-            self.msg = c + " is already used. Choose another category."
-            self.show()
-            return
-        p = self.game.calculate(c)
-        if p == 0:
-            self.msg = c + ": 0 points. A sacrifice."
-        else:
-            self.msg = c + ": " + str(p) + " points."
-        # new turn
-        self.game.new_turn()
+        self.msg = self.game.score(row)
         self.show()
-        if self.game.turn > 15:
+        if self.game.is_game_over():
             tot, u, bonus = self.game.decide_bonus()
             self.push_screen(EndScreen(tot, u, bonus))
 

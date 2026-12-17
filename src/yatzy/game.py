@@ -66,3 +66,25 @@ class Game:
         p = scoring.calc(c, self.d)
         self.sc[c] = p
         return p
+
+    def score(self, row):
+        c = scoring.categories[0]
+        if row < 6:
+            c = scoring.categories[row]
+        elif row == 6 or row == 7 or row == 17:
+            return "Choose a category, not a sum."
+        else:
+            c = scoring.categories[row - 2]
+        if self.r == 3:
+            return "Roll the dice first."
+        if c in self.sc:
+            return c + " is already used. Choose another category."
+        p = self.calculate(c)
+        self.new_turn()
+        if p == 0:
+            return c + ": 0 points. A sacrifice."
+        else:
+            return c + ": " + str(p) + " points."
+
+    def is_game_over(self):
+        return self.turn > 15
