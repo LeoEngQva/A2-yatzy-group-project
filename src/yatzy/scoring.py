@@ -17,7 +17,7 @@ categories = [
 ]
 
 
-def calc(c, d):  # noqa: C901
+def score(c, d):  # noqa: C901
     # count the dice
     n = [0, 0, 0, 0, 0, 0, 0]
     for x in d:
