@@ -106,24 +106,32 @@ class YatzyApp(App):
     def show_dice(self):
         for i in range(5):
             die_face = self.query_one("#die" + str(i), Static)
-            txt = Text()
             dice_held, dice_zero, dice_value = self.game.dice_state(i)
-            if dice_held:
-                style = "bold yellow"
-            elif dice_zero == 0:
-                style = "grey50"
-            else:
-                style = "bold white"
-            txt.append("╭─────────╮\n", style=style)
-            for line in faces[dice_value]:
-                txt.append("│" + line + "│\n", style=style)
-            txt.append("╰─────────╯\n", style=style)
-            if dice_held:
-                txt.append("   HELD    ", style="bold black on yellow")
-            else:
-                txt.append("     " + str(i + 1) + "     ", style="grey50")
-            die_face.update(txt)
+
+            text = self.render_die(i, dice_held, dice_zero, dice_value)
+
+            die_face.update(text)
             die_face.set_class(dice_held, "held")
+
+    def render_die(self, i, dice_held, dice_zero, dice_value):
+        text = Text()
+
+        if dice_held:
+            style = "bold yellow"
+        elif dice_zero == 0:
+            style = "grey50"
+        else:
+            style = "bold white"
+        text.append("╭─────────╮\n", style=style)
+        for line in faces[dice_value]:
+            text.append("│" + line + "│\n", style=style)
+        text.append("╰─────────╯\n", style=style)
+        if dice_held:
+            text.append("   HELD    ", style="bold black on yellow")
+        else:
+            text.append("     " + str(i + 1) + "     ", style="grey50")
+
+        return text
 
     def show_scorecard(self):
         table = self.query_one(DataTable)
