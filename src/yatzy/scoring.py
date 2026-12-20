@@ -53,9 +53,7 @@ def score(category, dice):  # noqa: C901
     elif category == "Chance":
         return chance(dice)
     elif category == "Yatzy":
-        if 5 in numbers:
-            return 50
-        return 0
+        return yatzy(numbers)
 
 def sum_of_dice_faces(category, numbers):
     value = DIE_FACE_VALUE[category]
@@ -94,3 +92,8 @@ def full_house(numbers, dice):
 
 def chance(dice):
     return sum(dice)
+
+def yatzy(numbers):
+    if 5 in numbers:
+        return 50
+    return 0
