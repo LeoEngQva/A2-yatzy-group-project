@@ -42,21 +42,8 @@ def score(category, dice):  # noqa: C901
         return sum_of_dice_faces(category, numbers)
     elif category == "Sixes":
         return sum_of_dice_faces(category, numbers)
-    elif category == "One pair":
-        for value in range(1, 7):
-            if numbers[value] >= 2:
-                return value * 2
-        return 0
-    elif category == "Two pairs":
-        points = []
-        for value in range(1, 7):
-            if numbers[value] >= 2:
-                points.append(value)
-            if numbers[value] >= 4:
-                points.append(value)
-        if len(points) >= 2:
-            return points[-1] * 2 + points[-2] * 2
-        return 0
+    elif category == "One pair" or category == "Two pairs":
+        return pair_calculation(category, numbers)
     elif category == "Three of a kind":
         for value in range(6, 0, -1):
             if numbers[value] >= 3:
@@ -90,3 +77,14 @@ def sum_of_dice_faces(category, numbers):
     value = DIE_FACE_VALUE[category]
     return numbers[value] * value
 
+def pair_calculation(category, numbers):
+    points = []
+    for value in range(1, 7):
+        if numbers[value] >= 2:
+            points.append(value)
+        if numbers[value] >= 4:
+            points.append(value)
+
+    if category == "One pair":
+        return points[0] * 2 if points else 0
+    return points[-1] * 2 + points[-2] * 2 if len(points) >= 2 else 0
