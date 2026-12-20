@@ -4,12 +4,10 @@ from rich.text import Text
 from textual.app import App, ComposeResult
 from textual.binding import Binding
 from textual.containers import Horizontal, Vertical
-from textual.screen import ModalScreen
 from textual.widgets import DataTable, Footer, Header, Static
 
 from . import game, scoring
-
-# the categories
+from .widgets import EndScreen
 
 # pips for each side of the die, row by row
 faces = {
@@ -21,44 +19,6 @@ faces = {
     5: [" ●     ● ", "    ●    ", " ●     ● "],
     6: [" ●     ● ", " ●     ● ", " ●     ● "],
 }
-
-
-class EndScreen(ModalScreen):
-    """The screen at the end of the game."""
-
-    BINDINGS = [
-        Binding("n", "new", "New game"),
-        Binding("q", "quit", "Quit"),
-    ]
-
-    def __init__(self, total, upper, bonus):
-        super().__init__(id="end")
-        self.total = total
-        self.upper = upper
-        self.bonus = bonus
-
-    def compose(self) -> ComposeResult:
-        if self.total >= 300:
-            verdict = "Outstanding! A score for the wall."
-        elif self.total >= 250:
-            verdict = "Very good! The dice liked you."
-        elif self.total >= 200:
-            verdict = "Good game."
-        elif self.total >= 150:
-            verdict = "Not bad. The dice were against you."
-        else:
-            verdict = "Better luck next time."
-        bonus = "Bonus: yes, 50 points" if self.bonus else "Bonus: no"
-        with Vertical(id="dialog"):
-            yield Static("GAME OVER", id="title")
-            yield Static(str(self.total), id="final")
-            yield Static("Upper section: " + str(self.upper) + "   " + bonus, id="details")
-            yield Static(verdict, id="verdict")
-            yield Static("[b]n[/b] new game    [b]q[/b] quit", id="keys")
-
-    def action_new(self):
-        self.app.pop_screen()
-        self.app.new_game()
 
 
 class YatzyApp(App):
@@ -130,7 +90,7 @@ class YatzyApp(App):
         self.msg = self.game.hold(i)
         self.show()
 
-    def action_score(self):  # noqa: C901
+    def action_score(self):
         table = self.query_one(DataTable)
         row = table.cursor_row
         # the rows Sum and Bonus are between the sections
@@ -209,7 +169,7 @@ class YatzyApp(App):
         self.query_one("#info", Static).update(info)
         self.query_one("#status", Static).update(self.msg)
 
-    def show(self):  # noqa: C901
+    def show(self):
         self.show_dice()
         self.show_scorecard()
         self.show_info()
