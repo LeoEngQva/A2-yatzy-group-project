@@ -124,7 +124,6 @@ class YatzyApp(App):
                 txt.append("     " + str(i + 1) + "     ", style="grey50")
             die_face.update(txt)
             die_face.set_class(dice_held, "held")
-        return die_face
 
     def show_scorecard(self):
         table = self.query_one(DataTable)
@@ -153,18 +152,15 @@ class YatzyApp(App):
         else:
             table.update_cell("Bonus", "score", "")
         table.update_cell("Total", "score", Text(str(total), style="bold yellow"))
-        return table
 
     def show_info(self):
         if self.game.is_game_over():
             info = "Game over"
         else:
             info = (
-                "Round "
-                + str(self.game.turn)
-                + " of 15     Rolls "
-                + "● " * self.game.rolls
-                + "○ " * (3 - self.game.rolls)
+                f"Round {self.game.turn} of 15     Rolls "
+                f"{'● ' * self.game.rolls}"
+                f"{'○ ' * (3 - self.game.rolls)}"
             )
         self.query_one("#info", Static).update(info)
         self.query_one("#status", Static).update(self.msg)
