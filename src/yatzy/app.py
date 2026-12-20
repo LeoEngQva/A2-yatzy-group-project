@@ -143,7 +143,7 @@ class YatzyApp(App):
     def on_data_table_row_selected(self, event):
         self.action_score()
 
-    def show(self):  # noqa: C901
+    def show_dice(self):
         for i in range(5):
             die_face = self.query_one("#die" + str(i), Static)
             txt = Text()
@@ -164,6 +164,9 @@ class YatzyApp(App):
                 txt.append("     " + str(i + 1) + "     ", style="grey50")
             die_face.update(txt)
             die_face.set_class(dice_held, "held")
+        return die_face
+
+    def show_scorecard(self):
         table = self.query_one(DataTable)
         total, upper, bonus = self.game.decide_bonus()
         for category in scoring.categories:
@@ -190,6 +193,9 @@ class YatzyApp(App):
         else:
             table.update_cell("Bonus", "score", "")
         table.update_cell("Total", "score", Text(str(total), style="bold yellow"))
+        return table
+
+    def show_info(self):
         if self.game.is_game_over():
             info = "Game over"
         else:
@@ -202,3 +208,8 @@ class YatzyApp(App):
             )
         self.query_one("#info", Static).update(info)
         self.query_one("#status", Static).update(self.msg)
+
+    def show(self):  # noqa: C901
+        self.show_dice()
+        self.show_scorecard()
+        self.show_info()
