@@ -44,28 +44,12 @@ def score(category, dice):  # noqa: C901
         return sum_of_dice_faces(category, numbers)
     elif category == "One pair" or category == "Two pairs":
         return pair_calculation(category, numbers)
-    elif category == "Three of a kind":
-        for value in range(6, 0, -1):
-            if numbers[value] >= 3:
-                return value * 3
-        return 0
-    elif category == "Four of a kind":
-        for value in range(6, 0, -1):
-            if numbers[value] >= 4:
-                return value * 4
-        return 0
-    elif category == "Small straight":
-        if numbers[1] == 1 and numbers[2] == 1 and numbers[3] == 1 and numbers[4] == 1 and numbers[5] == 1:
-            return 15
-        return 0
-    elif category == "Large straight":
-        if numbers[2] == 1 and numbers[3] == 1 and numbers[4] == 1 and numbers[5] == 1 and numbers[6] == 1:
-            return 20
-        return 0
+    elif category == "Three of a kind" or category == "Four of a kind":
+        return three_or_four_of_a_kind(category, numbers)
+    elif category == "Small straight" or category == "Large straight":
+        return straight_calculation(category, numbers)
     elif category == "Full house":
-        if 3 in numbers and 2 in numbers or 5 in numbers:
-            return sum(dice)
-        return 0
+        return full_house(numbers, dice)
     elif category == "Chance":
         return sum(dice)
     elif category == "Yatzy":
@@ -88,3 +72,22 @@ def pair_calculation(category, numbers):
     if category == "One pair":
         return points[0] * 2 if points else 0
     return points[-1] * 2 + points[-2] * 2 if len(points) >= 2 else 0
+
+def three_or_four_of_a_kind(category, numbers):
+    goal = 3 if category == "Three of a kind" else 4
+    for value in range(6, 0, -1):
+        if numbers[value] >= goal:
+            return value * goal
+    return 0
+
+def straight_calculation(category, numbers):
+    start, end, points = (1, 6, 15) if category == "Small straight" else (2, 7, 20)
+    for value in range(start, end):
+        if numbers[value] != 1:
+            return 0
+    return points
+
+def full_house(numbers, dice):
+    if 3 in numbers and 2 in numbers or 5 in numbers:
+        return sum(dice)
+    return 0
