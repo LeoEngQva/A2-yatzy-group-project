@@ -3,16 +3,16 @@ def sum_of_dice_faces(category, numbers):
     return numbers[value] * value
 
 def pair_calculation(category, numbers):
-    points = []
+    pairs = []
     for value in range(1, 7):
         if numbers[value] >= 2:
-            points.append(value)
+            pairs.append(value)
         if numbers[value] >= 4:
-            points.append(value)
+            pairs.append(value)
 
     if category == "One pair":
-        return points[0] * 2 if points else 0
-    return points[-1] * 2 + points[-2] * 2 if len(points) >= 2 else 0
+        return pairs[0] * 2 if pairs else 0
+    return pairs[-1] * 2 + pairs[-2] * 2 if len(pairs) >= 2 else 0
 
 def three_or_four_of_a_kind(category, numbers):
     goal = 3 if category == "Three of a kind" else 4
@@ -29,7 +29,7 @@ def straight_calculation(category, numbers):
     return points
 
 def full_house(numbers, dice):
-    if 3 in numbers and 2 in numbers or 5 in numbers:
+    if (3 in numbers and 2 in numbers) or 5 in numbers:
         return sum(dice)
     return 0
 
@@ -87,11 +87,11 @@ DIE_FACE_VALUE = {
     "Sixes": 6
 }
 
-def score(category, dice):  # noqa: C901
+def score(category, dice):
     # count the dice
     numbers = [0, 0, 0, 0, 0, 0, 0]
     for number in dice:
-        numbers[number] = numbers[number] + 1
+        numbers[number] += 1
     category_function = CALCULATION_FUNCTION[category]
     return category_function(category, numbers, dice)
 
