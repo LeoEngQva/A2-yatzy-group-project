@@ -1,3 +1,32 @@
+CALCULATION_FUNCTION = {
+    "Ones": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
+    "Twos": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
+    "Threes": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
+    "Fours": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
+    "Fives": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
+    "Sixes": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
+    "One pair": lambda category, numbers, dice: pair_calculation(category, numbers),
+    "Two pairs": lambda category, numbers, dice: pair_calculation(category, numbers),
+    "Three of a kind": lambda category, numbers, dice: three_or_four_of_a_kind(category, numbers),
+    "Four of a kind": lambda category, numbers, dice: three_or_four_of_a_kind(category, numbers),
+    "Small straight": lambda category, numbers, dice: straight_calculation(category, numbers),
+    "Large straight": lambda category, numbers, dice: straight_calculation(category, numbers),
+    "Full house": lambda category, numbers, dice: full_house(numbers, dice),
+    "Chance": lambda category, numbers, dice: chance(dice),
+    "Yatzy": lambda category, numbers, dice: yatzy(numbers)
+}
+
+categories = list(CALCULATION_FUNCTION.keys())
+
+DIE_FACE_VALUE = {
+    "Ones": 1,
+    "Twos": 2,
+    "Threes": 3,
+    "Fours": 4,
+    "Fives": 5,
+    "Sixes": 6
+}
+
 def sum_of_dice_faces(category, numbers):
     value = DIE_FACE_VALUE[category]
     return numbers[value] * value
@@ -40,52 +69,6 @@ def yatzy(numbers):
     if 5 in numbers:
         return 50
     return 0
-
-categories = [
-    "Ones",
-    "Twos",
-    "Threes",
-    "Fours",
-    "Fives",
-    "Sixes",
-    "One pair",
-    "Two pairs",
-    "Three of a kind",
-    "Four of a kind",
-    "Small straight",
-    "Large straight",
-    "Full house",
-    "Chance",
-    "Yatzy",
-]
-
-CALCULATION_FUNCTION = {
-    "Ones": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
-    "Twos": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
-    "Threes": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
-    "Fours": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
-    "Fives": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
-    "Sixes": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
-    "One pair": lambda category, numbers, dice: pair_calculation(category, numbers),
-    "Two pairs": lambda category, numbers, dice: pair_calculation(category, numbers),
-    "Three of a kind": lambda category, numbers, dice: three_or_four_of_a_kind(category, numbers),
-    "Four of a kind": lambda category, numbers, dice: three_or_four_of_a_kind(category, numbers),
-    "Small straight": lambda category, numbers, dice: straight_calculation(category, numbers),
-    "Large straight": lambda category, numbers, dice: straight_calculation(category, numbers),
-    "Full house": lambda category, numbers, dice: full_house(numbers, dice),
-    "Chance": lambda category, numbers, dice: chance(dice),
-    "Yatzy": lambda category, numbers, dice: yatzy(numbers)
-
-}
-
-DIE_FACE_VALUE = {
-    "Ones": 1,
-    "Twos": 2,
-    "Threes": 3,
-    "Fours": 4,
-    "Fives": 5,
-    "Sixes": 6
-}
 
 def score(category, dice):
     # count the dice
