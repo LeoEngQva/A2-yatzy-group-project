@@ -1,4 +1,4 @@
-CALCULATION_FUNCTION = {
+CALCULATION_FUNCTIONS = {
     "Ones": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
     "Twos": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
     "Threes": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
@@ -16,7 +16,7 @@ CALCULATION_FUNCTION = {
     "Yatzy": lambda category, numbers, dice: yatzy(numbers)
 }
 
-categories = list(CALCULATION_FUNCTION.keys())
+categories = list(CALCULATION_FUNCTIONS.keys())
 
 DIE_FACE_VALUE = {
     "Ones": 1,
@@ -75,6 +75,6 @@ def score(category, dice):
     numbers = [0, 0, 0, 0, 0, 0, 0]
     for number in dice:
         numbers[number] += 1
-    category_function = CALCULATION_FUNCTION[category]
-    return category_function(category, numbers, dice)
+    points_calculation = CALCULATION_FUNCTIONS[category]
+    return points_calculation(category, numbers, dice)
 
