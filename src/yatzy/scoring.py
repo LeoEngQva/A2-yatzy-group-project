@@ -16,6 +16,14 @@ categories = [
     "Yatzy",
 ]
 
+DIE_FACE_VALUE = {
+    "Ones": 1,
+    "Twos": 2,
+    "Threes": 3,
+    "Fours": 4,
+    "Fives": 5,
+    "Sixes": 6
+}
 
 def score(category, dice):  # noqa: C901
     # count the dice
@@ -23,17 +31,17 @@ def score(category, dice):  # noqa: C901
     for number in dice:
         numbers[number] = numbers[number] + 1
     if category == "Ones":
-        return numbers[1] * 1
+        return sum_of_dice_faces(category, numbers)
     elif category == "Twos":
-        return numbers[2] * 2
+        return sum_of_dice_faces(category, numbers)
     elif category == "Threes":
-        return numbers[3] * 3
+        return sum_of_dice_faces(category, numbers)
     elif category == "Fours":
-        return numbers[4] * 4
+        return sum_of_dice_faces(category, numbers)
     elif category == "Fives":
-        return numbers[5] * 5
+        return sum_of_dice_faces(category, numbers)
     elif category == "Sixes":
-        return numbers[6] * 6
+        return sum_of_dice_faces(category, numbers)
     elif category == "One pair":
         for value in range(1, 7):
             if numbers[value] >= 2:
@@ -78,4 +86,7 @@ def score(category, dice):  # noqa: C901
             return 50
         return 0
 
+def sum_of_dice_faces(category, numbers):
+    value = DIE_FACE_VALUE[category]
+    return numbers[value] * value
 
