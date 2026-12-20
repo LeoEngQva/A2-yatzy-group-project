@@ -51,7 +51,7 @@ def score(category, dice):  # noqa: C901
     elif category == "Full house":
         return full_house(numbers, dice)
     elif category == "Chance":
-        return sum(dice)
+        return chance(dice)
     elif category == "Yatzy":
         if 5 in numbers:
             return 50
@@ -91,3 +91,6 @@ def full_house(numbers, dice):
     if 3 in numbers and 2 in numbers or 5 in numbers:
         return sum(dice)
     return 0
+
+def chance(dice):
+    return sum(dice)
