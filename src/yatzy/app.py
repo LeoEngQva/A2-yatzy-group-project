@@ -136,6 +136,21 @@ class YatzyApp(App):
     def show_scorecard(self):
         table = self.query_one(DataTable)
         total, upper, bonus = self.game.decide_bonus()
+
+        self.show_scorecard_categories(table)
+        self.show_scorecard_totals(table, upper, bonus, total)
+
+    def show_scorecard_totals(self, table, upper, bonus, total):
+        table.update_cell("Sum", "score", Text(str(upper), style="bold"))
+        table.update_cell("Sum", "possible", Text(str(upper) + "/63", style="grey50"))
+
+        if bonus:
+            table.update_cell("Bonus", "score", Text("50", style="bold green"))
+        else:
+            table.update_cell("Bonus", "score", "")
+        table.update_cell("Total", "score", Text(str(total), style="bold yellow"))
+
+    def show_scorecard_categories(self, table):
         for category in scoring.categories:
             has_rolled, score, category_used = self.game.current_state(category)
             if category_used:
@@ -152,18 +167,6 @@ class YatzyApp(App):
                     )
                 else:
                     table.update_cell(category, "possible", "")
-        self.show_scorecard_totals(table, upper, bonus, total)
-
-    def show_scorecard_totals(self, table, upper, bonus, total):
-        table.update_cell("Sum", "score", Text(str(upper), style="bold"))
-        table.update_cell("Sum", "possible", Text(str(upper) + "/63", style="grey50"))
-
-        if bonus:
-            table.update_cell("Bonus", "score", Text("50", style="bold green"))
-        else:
-            table.update_cell("Bonus", "score", "")
-        table.update_cell("Total", "score", Text(str(total), style="bold yellow"))
-
 
     def show_info(self):
         if self.game.is_game_over():
