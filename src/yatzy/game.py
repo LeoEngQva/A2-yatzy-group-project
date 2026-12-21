@@ -20,11 +20,7 @@ ROW_TO_CATEGORY = dict(
 class Game:
     def __init__(self, die=lambda: random.randint(1, 6)):
         self.die = die
-        self.dice = [NOT_ROLLED] * NUMBER_OF_DICE
-        self.held = [False] * NUMBER_OF_DICE
-        self.rolls = STARTTING_ROLLS
-        self.scores = {}
-        self.turn = 1
+        self.new_game()
 
     def new_game(self):
         self.dice = [NOT_ROLLED] * NUMBER_OF_DICE
