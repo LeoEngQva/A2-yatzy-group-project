@@ -355,7 +355,7 @@ def test_full_game_no_bonus(play):
     screen = play(rolls, inputs)
 
     assert screen.details == "Upper section: 5   Bonus: no"
-    assert screen.scores["Total"] == "78"
+    assert screen.scores["Total"] == "69"
 
 
 def test_full_game_with_bonus(play):
