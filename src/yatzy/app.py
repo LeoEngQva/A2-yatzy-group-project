@@ -4,15 +4,13 @@ from rich.text import Text
 from textual.app import App, ComposeResult
 from textual.binding import Binding
 from textual.containers import Horizontal, Vertical
-from textual.screen import ModalScreen
 from textual.widgets import DataTable, Footer, Header, Static
 
 from . import game, scoring
-
-# the categories
+from .widgets import EndScreen
 
 # pips for each side of the die, row by row
-faces = {
+FACES = {
     0: ["         ", "    ?    ", "         "],
     1: ["         ", "    ●    ", "         "],
     2: [" ●       ", "         ", "       ● "],
@@ -23,46 +21,8 @@ faces = {
 }
 
 
-class EndScreen(ModalScreen):
-    """The screen at the end of the game."""
-
-    BINDINGS = [
-        Binding("n", "new", "New game"),
-        Binding("q", "quit", "Quit"),
-    ]
-
-    def __init__(self, total, upper, bonus):
-        super().__init__(id="end")
-        self.total = total
-        self.upper = upper
-        self.bonus = bonus
-
-    def compose(self) -> ComposeResult:
-        if self.total >= 300:
-            verdict = "Outstanding! A score for the wall."
-        elif self.total >= 250:
-            verdict = "Very good! The dice liked you."
-        elif self.total >= 200:
-            verdict = "Good game."
-        elif self.total >= 150:
-            verdict = "Not bad. The dice were against you."
-        else:
-            verdict = "Better luck next time."
-        bonus = "Bonus: yes, 50 points" if self.bonus else "Bonus: no"
-        with Vertical(id="dialog"):
-            yield Static("GAME OVER", id="title")
-            yield Static(str(self.total), id="final")
-            yield Static("Upper section: " + str(self.upper) + "   " + bonus, id="details")
-            yield Static(verdict, id="verdict")
-            yield Static("[b]n[/b] new game    [b]q[/b] quit", id="keys")
-
-    def action_new(self):
-        self.app.pop_screen()
-        self.app.new_game()
-
-
 class YatzyApp(App):
-    """The game."""
+    """The application for playing Yatzy in the terminal."""
 
     TITLE = "Yatzy"
     CSS_PATH = "yatzy.tcss"
@@ -75,15 +35,23 @@ class YatzyApp(App):
         Binding("5", "hold(4)", "Hold 5", show=False),
         Binding("enter", "score", "Score"),
         Binding("n", "new_game", "New game"),
+        Binding("N", "new_game", show=False),
         Binding("q", "quit", "Quit"),
+        Binding("Q", "quit", show=False),
     ]
 
-    def __init__(self):
+    def __init__(self) -> None:
+        """Initialize a new game and application state"""
         super().__init__()
         self.msg = ""
         self.game = game.Game()
 
     def compose(self) -> ComposeResult:
+        """Compose the application layout.
+
+        The interface is made up of five dice, game information,
+        a status message, and a scorecard.
+        """
         yield Header()
         with Horizontal(id="main"):
             with Vertical(id="left"):
@@ -95,7 +63,19 @@ class YatzyApp(App):
             yield DataTable(id="scorecard", cursor_type="row", zebra_stripes=True)
         yield Footer()
 
-    def on_mount(self):
+    def on_mount(self) -> None:
+        """Initialize the scorecard and display the initial game state."""
+        table = self.setup_scorecard()
+        table.focus()
+        self.msg = "Press space to roll the dice."
+        self.update_display()
+
+    def setup_scorecard(self) -> DataTable:
+        """Create and populate the scorecard table.
+
+        Categories are divided into upper and lower sections,
+        with rows for the sum, bonus, and final total.
+        """
         table = self.query_one(DataTable)
         table.border_title = "Scorecard"
         table.add_column("Category", key="cat", width=15)
@@ -108,97 +88,139 @@ class YatzyApp(App):
         for category in scoring.categories[6:]:
             table.add_row(category, "", "", key=category)
         table.add_row(Text("Total", style="bold"), "", "", key="Total")
-        table.focus()
-        self.msg = "Press space to roll the dice."
-        self.show()
+        return table
 
-    def new_game(self):
+    def new_game(self) -> None:
+        """Start a new game and reset the scorecard cursor."""
         self.game.new_game()
         self.msg = "A new game. Press space to roll the dice."
         self.query_one(DataTable).move_cursor(row=0)
-        self.show()
+        self.update_display()
 
-    def action_new_game(self):
+    def action_new_game(self) -> None:
+        """Handle the keyboard shortcut for starting a new game."""
         self.new_game()
 
-    def action_roll(self):
+    def action_roll(self) -> None:
+        """Roll the dice that are not being held."""
         self.msg = self.game.roll()
-        self.show()
+        self.update_display()
 
-    def action_hold(self, i):
+    def action_hold(self, i: int) -> None:
+        """Toggle the held dice state."""
         # you can only hold after the first roll
         self.msg = self.game.hold(i)
-        self.show()
+        self.update_display()
 
-    def action_score(self):  # noqa: C901
+    def action_score(self) -> None:
+        """Score the selected category and check whether the game has ended."""
         table = self.query_one(DataTable)
         row = table.cursor_row
         # the rows Sum and Bonus are between the sections
         self.msg = self.game.score(row)
-        self.show()
+        self.update_display()
         if self.game.is_game_over():
             total, upper, bonus = self.game.decide_bonus()
             self.push_screen(EndScreen(total, upper, bonus))
 
-    def on_data_table_row_selected(self, event):
+    def on_data_table_row_selected(self) -> None:
+        """Score the currently selected category when a row is selected."""
         self.action_score()
 
-    def show(self):  # noqa: C901
+    def show_dice(self) -> None:
+        """Update the visual representation of all five dice."""
         for i in range(5):
             die_face = self.query_one("#die" + str(i), Static)
-            txt = Text()
             dice_held, dice_zero, dice_value = self.game.dice_state(i)
-            if dice_held:
-                style = "bold yellow"
-            elif dice_zero == 0:
-                style = "grey50"
-            else:
-                style = "bold white"
-            txt.append("╭─────────╮\n", style=style)
-            for line in faces[dice_value]:
-                txt.append("│" + line + "│\n", style=style)
-            txt.append("╰─────────╯\n", style=style)
-            if dice_held:
-                txt.append("   HELD    ", style="bold black on yellow")
-            else:
-                txt.append("     " + str(i + 1) + "     ", style="grey50")
-            die_face.update(txt)
+
+            text = self.render_die(i, dice_held, dice_zero, dice_value)
+
+            die_face.update(text)
             die_face.set_class(dice_held, "held")
+
+    def render_die(self, i: int, dice_held: bool, dice_zero: int, dice_value: int) -> Text:
+        """Render the die with unicode and pips.
+
+        Returns a Text object representing the die.
+        """
+        text = Text()
+
+        if dice_held:
+            style = "bold yellow"
+        elif dice_zero == 0:
+            style = "grey50"
+        else:
+            style = "bold white"
+        text.append("╭─────────╮\n", style=style)
+        for line in FACES[dice_value]:
+            text.append("│" + line + "│\n", style=style)
+        text.append("╰─────────╯\n", style=style)
+        if dice_held:
+            text.append("   HELD    ", style="bold black on yellow")
+        else:
+            text.append("     " + str(i + 1) + "     ", style="grey50")
+
+        return text
+
+    def show_scorecard(self) -> None:
+        """Update the scorecard with available scores and totals."""
         table = self.query_one(DataTable)
         total, upper, bonus = self.game.decide_bonus()
+
+        self.show_scorecard_categories(table)
+        self.show_scorecard_totals(table, upper, bonus, total)
+
+    def show_scorecard_categories(self, table: DataTable) -> None:
+        """Display scores and possible points for each category.
+
+        Used categories show their recorded scores, while unused
+        categories show their possible scores after a roll.
+        """
         for category in scoring.categories:
             has_rolled, score, category_used = self.game.current_state(category)
             if category_used:
                 table.update_cell(category, "score", Text(str(score[category]), style="bold"))
                 table.update_cell(category, "possible", "")
-            else:
-                table.update_cell(category, "score", "")
-                if has_rolled:
-                    points = self.game.calculate(category)
-                    table.update_cell(
-                        category,
-                        "possible",
-                        Text(str(points), style="green" if points > 0 else "grey50"),
-                    )
-                else:
-                    table.update_cell(category, "possible", "")
+                continue
 
+            table.update_cell(category, "score", "")
+
+            if has_rolled:
+                points = self.game.calculate(category)
+                table.update_cell(
+                    category,
+                    "possible",
+                    Text(str(points), style="green" if points > 0 else "grey50"),
+                )
+            else:
+                table.update_cell(category, "possible", "")
+
+    def show_scorecard_totals(self, table: DataTable, upper: int, bonus: bool, total: int) -> None:
+        """Update the upper-section sum, bonus, and total."""
         table.update_cell("Sum", "score", Text(str(upper), style="bold"))
         table.update_cell("Sum", "possible", Text(str(upper) + "/63", style="grey50"))
+
         if bonus:
             table.update_cell("Bonus", "score", Text("50", style="bold green"))
         else:
             table.update_cell("Bonus", "score", "")
         table.update_cell("Total", "score", Text(str(total), style="bold yellow"))
+
+    def show_info(self) -> None:
+        """Display the current round, remaining rolls, and status message."""
         if self.game.is_game_over():
             info = "Game over"
         else:
             info = (
-                "Round "
-                + str(self.game.turn)
-                + " of 15     Rolls "
-                + "● " * self.game.rolls
-                + "○ " * (3 - self.game.rolls)
+                f"Round {self.game.turn} of 15     Rolls "
+                f"{'● ' * self.game.rolls}"
+                f"{'○ ' * (3 - self.game.rolls)}"
             )
         self.query_one("#info", Static).update(info)
         self.query_one("#status", Static).update(self.msg)
+
+    def update_display(self) -> None:
+        """Update all game interface elements."""
+        self.show_dice()
+        self.show_scorecard()
+        self.show_info()
