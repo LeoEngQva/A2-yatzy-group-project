@@ -150,17 +150,19 @@ class YatzyApp(App):
             if category_used:
                 table.update_cell(category, "score", Text(str(score[category]), style="bold"))
                 table.update_cell(category, "possible", "")
+                continue
+
+            table.update_cell(category, "score", "")
+
+            if has_rolled:
+                points = self.game.calculate(category)
+                table.update_cell(
+                    category,
+                    "possible",
+                    Text(str(points), style="green" if points > 0 else "grey50"),
+                )
             else:
-                table.update_cell(category, "score", "")
-                if has_rolled:
-                    points = self.game.calculate(category)
-                    table.update_cell(
-                        category,
-                        "possible",
-                        Text(str(points), style="green" if points > 0 else "grey50"),
-                    )
-                else:
-                    table.update_cell(category, "possible", "")
+                table.update_cell(category, "possible", "")
 
     def show_scorecard_totals(self, table, upper, bonus, total):
         table.update_cell("Sum", "score", Text(str(upper), style="bold"))
