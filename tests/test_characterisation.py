@@ -335,7 +335,7 @@ def test_that_an_upper_sum_over_63_gives_bonus(play):
     assert screen.scores["Total"] == "155"
 
 
-def test_that_an_upper_sum_of_63_gives_bonus(play): # Theres a bug in this part, should give bonus
+def test_that_an_upper_sum_of_63_gives_bonus(play):  # Theres a bug in this part, should give bonus
     upper = ROWS[:6]
 
     inputs = []

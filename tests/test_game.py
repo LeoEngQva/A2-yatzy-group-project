@@ -150,26 +150,27 @@ def test_calculate_upper_exactly_63_points():
 
 def test_calculate_upper_below_63_does_not_get_bonus():
     game = Game()
-    
+
     for row in range(6):
         other = row
         face = row + 1
         roll_dice(game, face, face, other, other, other)
         game.score(row)
-        
+
     assert game.calculate_upper() == (42, False)
-    
-    
+
+
 def test_calculate_total():
     game = Game()
-    game.scores = {"Ones": 4,
-                   "Twos": 6,
-                   "Threes": 9,
-                   "Fours": 12,
-                   "Fives": 20,
-                   "Sixes": 30,
-                   "Bonus": 50,
-                   "Small straight": 15}
-    
+    game.scores = {
+        "Ones": 4,
+        "Twos": 6,
+        "Threes": 9,
+        "Fours": 12,
+        "Fives": 20,
+        "Sixes": 30,
+        "Bonus": 50,
+        "Small straight": 15,
+    }
+
     assert game.calculate_total() == 146
-    

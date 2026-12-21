@@ -18,6 +18,7 @@ from yatzy.scoring import score
 def test_upper_categories(category, dice, expected):
     assert score(category, dice) == expected
 
+
 @pytest.mark.parametrize(
     ("category", "dice", "expected"),
     [
@@ -26,11 +27,12 @@ def test_upper_categories(category, dice, expected):
         ("One pair", [1, 1, 2, 6, 6], 12),
         ("Two pairs", [1, 1, 4, 5, 6], 0),
         ("Two pairs", [1, 1, 2, 2, 3], 6),
-        ("Two pairs", [1, 6, 6, 6, 6], 0)
-    ]
+        ("Two pairs", [1, 6, 6, 6, 6], 0),
+    ],
 )
 def test_pair_categories(category, dice, expected):
     assert score(category, dice) == expected
+
 
 @pytest.mark.parametrize(
     ("category", "dice", "expected"),
@@ -40,11 +42,12 @@ def test_pair_categories(category, dice, expected):
         ("Three of a kind", [2, 2, 2, 2, 2], 6),
         ("Four of a kind", [3, 3, 3, 3, 4], 12),
         ("Four of a kind", [5, 5, 5, 5, 5], 20),
-        ("Four of a kind", [1, 2, 3, 4, 5], 0)
-    ]
+        ("Four of a kind", [1, 2, 3, 4, 5], 0),
+    ],
 )
 def test_three_or_four_of_a_kind(category, dice, expected):
     assert score(category, dice) == expected
+
 
 @pytest.mark.parametrize(
     ("category", "dice", "expected"),
@@ -56,11 +59,12 @@ def test_three_or_four_of_a_kind(category, dice, expected):
         ("Large straight", [2, 2, 2, 2, 2], 0),
         ("Large straight", [2, 3, 4, 5, 5], 0),
         ("Large straight", [1, 2, 3, 4, 5], 0),
-        ("Large straight", [2, 3, 4, 5, 6], 20)
-    ]
+        ("Large straight", [2, 3, 4, 5, 6], 20),
+    ],
 )
 def test_straight_calculation(category, dice, expected):
     assert score(category, dice) == expected
+
 
 @pytest.mark.parametrize(
     ("category", "dice", "expected"),
@@ -69,11 +73,12 @@ def test_straight_calculation(category, dice, expected):
         ("Full house", [1, 1, 2, 2, 2], 8),
         ("Full house", [1, 1, 1, 1, 2], 0),
         ("Full house", [1, 1, 1, 1, 1], 0),
-        ("Full house", [6, 6, 6, 5, 5], 28)
-    ]
+        ("Full house", [6, 6, 6, 5, 5], 28),
+    ],
 )
 def test_full_house(category, dice, expected):
     assert score(category, dice) == expected
+
 
 @pytest.mark.parametrize(
     ("category", "dice", "expected"),
@@ -83,11 +88,12 @@ def test_full_house(category, dice, expected):
         ("Chance", [6, 6, 6, 6, 6], 30),
         ("Chance", [1, 2, 4, 5, 6], 18),
         ("Chance", [2, 3, 4, 5, 6], 20),
-        ("Chance", [3, 3, 3, 3, 3], 15)
-    ]
+        ("Chance", [3, 3, 3, 3, 3], 15),
+    ],
 )
 def test_chance(category, dice, expected):
     assert score(category, dice) == expected
+
 
 @pytest.mark.parametrize(
     ("category", "dice", "expected"),
@@ -101,8 +107,8 @@ def test_chance(category, dice, expected):
         ("Yatzy", [1, 1, 1, 1, 2], 0),
         ("Yatzy", [1, 2, 2, 2, 2], 0),
         ("Yatzy", [5, 5, 5, 5, 4], 0),
-        ("Yatzy", [1, 2, 3, 4, 5], 0)
-    ]
+        ("Yatzy", [1, 2, 3, 4, 5], 0),
+    ],
 )
 def test_yatzy(category, dice, expected):
     assert score(category, dice) == expected

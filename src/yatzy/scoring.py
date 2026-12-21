@@ -13,23 +13,18 @@ CALCULATION_FUNCTIONS = {
     "Large straight": lambda category, numbers, dice: straight_calculation(category, numbers),
     "Full house": lambda category, numbers, dice: full_house(numbers, dice),
     "Chance": lambda category, numbers, dice: chance(dice),
-    "Yatzy": lambda category, numbers, dice: yatzy(numbers)
+    "Yatzy": lambda category, numbers, dice: yatzy(numbers),
 }
 
 categories = list(CALCULATION_FUNCTIONS.keys())
 
-DIE_FACE_VALUE = {
-    "Ones": 1,
-    "Twos": 2,
-    "Threes": 3,
-    "Fours": 4,
-    "Fives": 5,
-    "Sixes": 6
-}
+DIE_FACE_VALUE = {"Ones": 1, "Twos": 2, "Threes": 3, "Fours": 4, "Fives": 5, "Sixes": 6}
+
 
 def sum_of_dice_faces(category, numbers):
     value = DIE_FACE_VALUE[category]
     return numbers[value] * value
+
 
 def pair_calculation(category, numbers):
     pairs = []
@@ -41,12 +36,14 @@ def pair_calculation(category, numbers):
         return pairs[-1] * 2 if pairs else 0
     return pairs[-1] * 2 + pairs[-2] * 2 if len(pairs) >= 2 else 0
 
+
 def three_or_four_of_a_kind(category, numbers):
     goal = 3 if category == "Three of a kind" else 4
     for value in range(6, 0, -1):
         if numbers[value] >= goal:
             return value * goal
     return 0
+
 
 def straight_calculation(category, numbers):
     start, end, points = (1, 6, 15) if category == "Small straight" else (2, 7, 20)
@@ -55,18 +52,22 @@ def straight_calculation(category, numbers):
             return 0
     return points
 
+
 def full_house(numbers, dice):
     if 3 in numbers and 2 in numbers:
         return sum(dice)
     return 0
 
+
 def chance(dice):
     return sum(dice)
+
 
 def yatzy(numbers):
     if 5 in numbers:
         return 50
     return 0
+
 
 def score(category, dice):
     # count the dice
@@ -75,4 +76,3 @@ def score(category, dice):
         numbers[number] += 1
     points_calculation = CALCULATION_FUNCTIONS[category]
     return points_calculation(category, numbers, dice)
-
