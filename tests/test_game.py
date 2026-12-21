@@ -123,3 +123,26 @@ def test_is_game_over(turn, expected):
     game.turn = turn
 
     assert game.is_game_over() == expected
+
+
+def test_calculate_upper():
+    game = Game()
+    for row in range(6):
+        face = row + 1
+        roll_dice(game, face, face, face, face, face)
+        game.score(row)
+
+    assert game.calculate_upper() == (105, True)
+
+
+@pytest.mark.xfail(reason="Bug, exactly 63 should give bonus")
+def test_calculate_upper_exactly_63_points():
+    game = Game()
+    for row in range(6):
+        other = row
+        face = row + 1
+        roll_dice(game, face, face, face, other, other)
+        game.score(row)
+
+    assert game.calculate_upper() == (63, True)
+    assert game.scores["Bonus"] == 50
