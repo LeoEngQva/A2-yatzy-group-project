@@ -45,3 +45,19 @@ def test_pair_categories(category, dice, expected):
 )
 def test_three_or_four_of_a_kind(category, dice, expected):
     assert score(category, dice) == expected
+
+@pytest.mark.parametrize(
+    ("category", "dice", "expected"),
+    [
+        ("Small straight", [1, 1, 1, 1, 1], 0),
+        ("Small straight", [1, 2, 3, 4, 6], 0),
+        ("Small straight", [2, 3, 4, 5, 6], 0),
+        ("Small straight", [1, 2, 3, 4, 5], 15),
+        ("Large straight", [2, 2, 2, 2, 2], 0),
+        ("Large straight", [2, 3, 4, 5, 5], 0),
+        ("Large straight", [1, 2, 3, 4, 5], 0),
+        ("Large straight", [2, 3, 4, 5, 6], 20)
+    ]
+)
+def test_straight_calculation(category, dice, expected):
+    assert score(category, dice) == expected
