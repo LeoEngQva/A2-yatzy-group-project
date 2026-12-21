@@ -56,7 +56,7 @@ def straight_calculation(category, numbers):
     return points
 
 def full_house(numbers, dice):
-    if (3 in numbers and 2 in numbers) or 5 in numbers:
+    if 3 in numbers and 2 in numbers:
         return sum(dice)
     return 0
 
