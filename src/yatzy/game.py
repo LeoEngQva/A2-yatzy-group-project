@@ -12,6 +12,7 @@ BONUS_SCORE = 50
 LAST_TURN = 15
 UPPER_CATEGORIES = scoring.categories[:6]
 CATEGORIES = scoring.categories
+ROW_TO_CATEGORY = dict(enumerate([*scoring.categories[:6], None, None, *scoring.categories[6:], None]))
 
 
 
@@ -73,13 +74,9 @@ class Game:
         return points
 
     def score(self, row):
-        category = scoring.categories[0]
-        if row < 6:
-            category = scoring.categories[row]
-        elif row == 6 or row == 7 or row == 17:
+        category = ROW_TO_CATEGORY[row]
+        if category is None:
             return "Choose a category, not a sum."
-        else:
-            category = scoring.categories[row - 2]
         if self.rolls == STARTTING_ROLLS:
             return "Roll the dice first."
         if category in self.scores:
