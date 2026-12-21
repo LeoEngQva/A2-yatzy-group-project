@@ -61,3 +61,16 @@ def test_three_or_four_of_a_kind(category, dice, expected):
 )
 def test_straight_calculation(category, dice, expected):
     assert score(category, dice) == expected
+
+@pytest.mark.parametrize(
+    ("category", "dice", "expected"),
+    [
+        ("Full house", [1, 1, 1, 2, 2], 7),
+        ("Full house", [1, 1, 2, 2, 2], 8),
+        ("Full house", [1, 1, 1, 1, 2], 0),
+        ("Full house", [1, 1, 1, 1, 1], 0),
+        ("Full house", [6, 6, 6, 5, 5], 28)
+    ]
+)
+def test_full_house(category, dice, expected):
+    assert score(category, dice) == expected
