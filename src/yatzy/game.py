@@ -3,7 +3,7 @@ import random
 from . import scoring
 
 STARTING_TURN = 1
-STARTTING_ROLLS = 3
+STARTING_ROLLS = 3
 NUMBER_OF_DICE = 5
 NOT_ROLLED = 0
 BONUS_LIMIT = 63
@@ -25,13 +25,13 @@ class Game:
     def new_game(self):
         self.dice = [NOT_ROLLED] * NUMBER_OF_DICE
         self.held = [False] * NUMBER_OF_DICE
-        self.rolls = STARTTING_ROLLS
+        self.rolls = STARTING_ROLLS
         self.scores = {}
         self.turn = STARTING_TURN
 
     def new_turn(self):
         self.turn = self.turn + 1
-        self.rolls = STARTTING_ROLLS
+        self.rolls = STARTING_ROLLS
         self.held = [False] * NUMBER_OF_DICE
         self.dice = [NOT_ROLLED] * NUMBER_OF_DICE
 
@@ -50,7 +50,7 @@ class Game:
         return "Hold dice with 1-5 and roll again, or score."
 
     def hold(self, i):
-        if self.rolls == STARTTING_ROLLS:
+        if self.rolls == STARTING_ROLLS:
             return "Roll the dice first."
         elif self.rolls == 0:
             return "No rolls left: choose a category."
@@ -73,7 +73,7 @@ class Game:
         category = ROW_TO_CATEGORY[row]
         if category is None:
             return "Choose a category, not a sum."
-        if self.rolls == STARTTING_ROLLS:
+        if self.rolls == STARTING_ROLLS:
             return "Roll the dice first."
         if category in self.scores:
             return category + " is already used. Choose another category."
@@ -92,7 +92,7 @@ class Game:
         return self.held[i], self.dice[i] == NOT_ROLLED, self.dice[i]
 
     def current_state(self, category):
-        return self.rolls < STARTTING_ROLLS, self.scores, category in self.scores
+        return self.rolls < STARTING_ROLLS, self.scores, category in self.scores
 
     def calculate_upper(self):
         upper = 0
