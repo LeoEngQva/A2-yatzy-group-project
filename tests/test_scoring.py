@@ -74,3 +74,17 @@ def test_straight_calculation(category, dice, expected):
 )
 def test_full_house(category, dice, expected):
     assert score(category, dice) == expected
+
+@pytest.mark.parametrize(
+    ("category", "dice", "expected"),
+    [
+        ("Chance", [1, 2, 3, 4, 5], 15),
+        ("Chance", [1, 1, 1, 1, 1], 5),
+        ("Chance", [6, 6, 6, 6, 6], 30),
+        ("Chance", [1, 2, 4, 5, 6], 18),
+        ("Chance", [2, 3, 4, 5, 6], 20),
+        ("Chance", [3, 3, 3, 3, 3], 15)
+    ]
+)
+def test_chance(category, dice, expected):
+    assert score(category, dice) == expected
