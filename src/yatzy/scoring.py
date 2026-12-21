@@ -36,8 +36,6 @@ def pair_calculation(category, numbers):
     for value in range(1, 7):
         if numbers[value] >= 2:
             pairs.append(value)
-        if numbers[value] >= 4:
-            pairs.append(value)
 
     if category == "One pair":
         return pairs[-1] * 2 if pairs else 0
