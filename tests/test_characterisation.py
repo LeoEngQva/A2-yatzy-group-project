@@ -333,10 +333,8 @@ def test_that_an_upper_sum_over_63_gives_bonus(play):
     assert screen.scores["Bonus"] == "50"
     assert screen.scores["Total"] == "155"
 
-    # Theres a bug in this part, should give bonus
 
-
-def test_that_an_upper_sum_of_63_gives_bonus(play):
+def test_that_an_upper_sum_of_63_gives_bonus(play): # Theres a bug in this part, should give bonus
     upper = ROWS[:6]
 
     inputs = []
@@ -349,9 +347,9 @@ def test_that_an_upper_sum_of_63_gives_bonus(play):
 
 
 def test_full_game_no_bonus(play):
-    rolls = [1] * 5 * len(ROWS)
+    rolls = [1] * 5 * len(ROWS_VALID)
     inputs = []
-    for category in ROWS:
+    for category in ROWS_VALID:
         inputs.extend(roll() + choose(category))
 
     screen = play(rolls, inputs)
@@ -450,7 +448,7 @@ def test_state_of_new_game(play):
     assert screen.status == "Press space to roll the dice."
 
 
-def test_new_game_creates_new_game(play):
+def test_new_game_resets_game_after_scoring_a_round(play):
     screen = play([1, 1, 1, 1, 1], roll() + choose("Ones") + ["n"])
 
     assert screen.dice == [0, 0, 0, 0, 0]
@@ -472,3 +470,4 @@ def test_held_dice_can_be_released(play):
     screen = play([1, 2, 3, 4, 5, 6, 6, 6, 6, 6], roll() + hold(1) + hold(1) + roll())
 
     assert screen.dice == [6, 6, 6, 6, 6]
+    assert screen.held == [False, False, False, False, False]
