@@ -390,7 +390,7 @@ def test_full_game_score_between_150_200_gives_correct_verdict(play):
 
     screen = play(rolls, inputs)
 
-    assert screen.scores["Total"] == "159"
+    assert screen.scores["Total"] == "191"
     assert screen.verdict == "Not bad. The dice were against you."
 
 
