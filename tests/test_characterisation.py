@@ -204,9 +204,9 @@ def test_a_roll_scored_as_sixes(play, rolls, expected, status, info):
 def test_a_roll_scored_as_one_pair(play):
     screen = play([1, 1, 6, 6, 4], roll() + choose("One pair"))
 
-    assert screen.scores["One pair"] == "2"
-    assert screen.scores["Total"] == "2"
-    assert screen.status == "One pair: 2 points."
+    assert screen.scores["One pair"] == "12"
+    assert screen.scores["Total"] == "12"
+    assert screen.status == "One pair: 12 points."
 
 
 def test_a_roll_scored_as_two_pair(play):
