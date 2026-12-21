@@ -10,6 +10,8 @@ BONUS_LIMIT = 63
 BONUS_SCORE = 50
 LAST_TURN = 15
 UPPER_CATEGORIES = scoring.categories[:6]
+
+"""Creates a dictionary that translates the row number from app to category"""
 ROW_TO_CATEGORY = dict(
     enumerate([*scoring.categories[:6], None, None, *scoring.categories[6:], None])
 )
