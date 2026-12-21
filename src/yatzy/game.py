@@ -1,4 +1,3 @@
-# new: a game without a user interface
 import random
 
 from . import scoring
@@ -11,7 +10,6 @@ BONUS_LIMIT = 63
 BONUS_SCORE = 50
 LAST_TURN = 15
 UPPER_CATEGORIES = scoring.categories[:6]
-CATEGORIES = scoring.categories
 ROW_TO_CATEGORY = dict(enumerate([*scoring.categories[:6], None, None, *scoring.categories[6:], None]))
 
 
@@ -40,8 +38,7 @@ class Game:
     def roll(self):
         if self.rolls == 0:
             return "No rolls left: choose a category and press enter."
-        # if self.turn > 15:
-        #     return
+        
         for i in range(NUMBER_OF_DICE):
             if not self.held[i]:
                 self.dice[i] = random.randint(1, 6)
@@ -53,7 +50,6 @@ class Game:
         return "Hold dice with 1-5 and roll again, or score."
 
     def hold(self, i):
-        # you can only hold after the first roll
         if self.rolls == STARTTING_ROLLS:
             return "Roll the dice first."
         elif self.rolls == 0:
