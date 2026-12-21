@@ -1,38 +1,47 @@
-# new: a game without a user interface
 import random
 
 from . import scoring
 
+STARTING_TURN = 1
+STARTING_ROLLS = 3
+NUMBER_OF_DICE = 5
+NOT_ROLLED = 0
+BONUS_LIMIT = 63
+BONUS_SCORE = 50
+LAST_TURN = 15
+UPPER_CATEGORIES = scoring.categories[:6]
+
+"""Creates a dictionary that translates the row number from app to category"""
+ROW_TO_CATEGORY = dict(
+    enumerate([*scoring.categories[:6], None, None, *scoring.categories[6:], None])
+)
+
 
 class Game:
-    def __init__(self):
-        self.dice = [0, 0, 0, 0, 0]
-        self.held = [False, False, False, False, False]
-        self.rolls = 3
-        self.scores = {}
-        self.turn = 1
+    def __init__(self, die=lambda: random.randint(1, 6)):
+        self.die = die
+        self.new_game()
 
     def new_game(self):
-        self.dice = [0, 0, 0, 0, 0]
-        self.held = [False, False, False, False, False]
-        self.rolls = 3
+        self.dice = [NOT_ROLLED] * NUMBER_OF_DICE
+        self.held = [False] * NUMBER_OF_DICE
+        self.rolls = STARTING_ROLLS
         self.scores = {}
-        self.turn = 1
+        self.turn = STARTING_TURN
 
     def new_turn(self):
         self.turn = self.turn + 1
-        self.rolls = 3
-        self.held = [False, False, False, False, False]
-        self.dice = [0, 0, 0, 0, 0]
+        self.rolls = STARTING_ROLLS
+        self.held = [False] * NUMBER_OF_DICE
+        self.dice = [NOT_ROLLED] * NUMBER_OF_DICE
 
     def roll(self):
         if self.rolls == 0:
             return "No rolls left: choose a category and press enter."
-        # if self.turn > 15:
-        #     return
-        for i in range(5):
+
+        for i in range(NUMBER_OF_DICE):
             if not self.held[i]:
-                self.dice[i] = random.randint(1, 6)
+                self.dice[i] = self.die()
         self.rolls = self.rolls - 1
 
         if self.rolls == 0:
@@ -41,8 +50,7 @@ class Game:
         return "Hold dice with 1-5 and roll again, or score."
 
     def hold(self, i):
-        # you can only hold after the first roll
-        if self.rolls == 3:
+        if self.rolls == STARTING_ROLLS:
             return "Roll the dice first."
         elif self.rolls == 0:
             return "No rolls left: choose a category."
@@ -51,31 +59,21 @@ class Game:
             return ""
 
     def decide_bonus(self):
-        upper = 0
-        for category in scoring.categories[:6]:
-            if category in self.scores:
-                upper = upper + self.scores[category]
-        total = 0
-        for category in self.scores:
-            total = total + self.scores[category]
-        # bonus if 63 or more
-        if upper > 63:
-            total = total + 50
-        return total, upper, upper > 63
+
+        upper, bonus = self.calculate_upper()
+        total = self.calculate_total()
+
+        return total, upper, bonus
 
     def calculate(self, category):
         points = scoring.score(category, self.dice)
         return points
 
     def score(self, row):
-        category = scoring.categories[0]
-        if row < 6:
-            category = scoring.categories[row]
-        elif row == 6 or row == 7 or row == 17:
+        category = ROW_TO_CATEGORY[row]
+        if category is None:
             return "Choose a category, not a sum."
-        else:
-            category = scoring.categories[row - 2]
-        if self.rolls == 3:
+        if self.rolls == STARTING_ROLLS:
             return "Roll the dice first."
         if category in self.scores:
             return category + " is already used. Choose another category."
@@ -88,10 +86,26 @@ class Game:
             return category + ": " + str(points) + " points."
 
     def is_game_over(self):
-        return self.turn > 15
+        return self.turn > LAST_TURN
 
     def dice_state(self, i):
-        return self.held[i], self.dice[i] == 0, self.dice[i]
+        return self.held[i], self.dice[i] == NOT_ROLLED, self.dice[i]
 
     def current_state(self, category):
-        return self.rolls < 3, self.scores, category in self.scores
+        return self.rolls < STARTING_ROLLS, self.scores, category in self.scores
+
+    def calculate_upper(self):
+        upper = 0
+        for category in UPPER_CATEGORIES:
+            if category in self.scores:
+                upper += self.scores[category]
+        bonus = upper >= BONUS_LIMIT
+        if bonus:
+            self.scores["Bonus"] = BONUS_SCORE
+        return upper, bonus
+
+    def calculate_total(self):
+        total = 0
+        for category in self.scores:
+            total += self.scores[category]
+        return total
