@@ -115,3 +115,11 @@ def test_score_can_set_scores():
 
     assert game.score(12) == "Small straight: 15 points."
     assert game.scores["Small straight"] == 15
+
+
+@pytest.mark.parametrize("turn, expected", [(1, False), (15, False), (16, True)])
+def test_is_game_over(turn, expected):
+    game = Game()
+    game.turn = turn
+
+    assert game.is_game_over() == expected
