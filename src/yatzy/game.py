@@ -10,12 +10,14 @@ BONUS_LIMIT = 63
 BONUS_SCORE = 50
 LAST_TURN = 15
 UPPER_CATEGORIES = scoring.categories[:6]
-ROW_TO_CATEGORY = dict(enumerate([*scoring.categories[:6], None, None, *scoring.categories[6:], None]))
-
+ROW_TO_CATEGORY = dict(
+    enumerate([*scoring.categories[:6], None, None, *scoring.categories[6:], None])
+)
 
 
 class Game:
-    def __init__(self):
+    def __init__(self, die=lambda: random.randint(1, 6)):
+        self.die = die
         self.dice = [NOT_ROLLED] * NUMBER_OF_DICE
         self.held = [False] * NUMBER_OF_DICE
         self.rolls = STARTTING_ROLLS
@@ -38,10 +40,10 @@ class Game:
     def roll(self):
         if self.rolls == 0:
             return "No rolls left: choose a category and press enter."
-        
+
         for i in range(NUMBER_OF_DICE):
             if not self.held[i]:
-                self.dice[i] = random.randint(1, 6)
+                self.dice[i] = self.die()
         self.rolls = self.rolls - 1
 
         if self.rolls == 0:
@@ -59,10 +61,10 @@ class Game:
             return ""
 
     def decide_bonus(self):
-       
+
         upper, bonus = self.calculate_upper()
         total = self.calculate_total()
-       
+
         return total, upper, bonus
 
     def calculate(self, category):
@@ -93,7 +95,7 @@ class Game:
 
     def current_state(self, category):
         return self.rolls < STARTTING_ROLLS, self.scores, category in self.scores
-    
+
     def calculate_upper(self):
         upper = 0
         for category in UPPER_CATEGORIES:
@@ -103,7 +105,7 @@ class Game:
         if bonus:
             self.scores["bonus"] = BONUS_SCORE
         return upper, bonus
-    
+
     def calculate_total(self):
         total = 0
         for category in self.scores:
