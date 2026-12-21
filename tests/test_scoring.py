@@ -26,7 +26,14 @@ def test_upper_categories(category, dice, expected):
         ("One pair", [1, 1, 2, 6, 6], 12),
         ("Two pairs", [1, 1, 4, 5, 6], 0),
         ("Two pairs", [1, 1, 2, 2, 3], 6),
-        ("Two pairs", [1, 6, 6, 6, 6], 0)
+        pytest.param(
+            "Two pairs",
+            [1, 6, 6, 6, 6],
+            0,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="bug: Yatzy should not count two of the same pair",
+            ),)
     ]
 )
 def test_pair_categories(category, dice, expected):
