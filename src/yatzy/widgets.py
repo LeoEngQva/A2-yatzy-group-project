@@ -41,3 +41,6 @@ class EndScreen(ModalScreen):
     def action_new(self):
         self.app.pop_screen()
         self.app.new_game()
+
+    def action_quit(self):
+        self.app.exit()
