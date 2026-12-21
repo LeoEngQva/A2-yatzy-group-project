@@ -96,7 +96,7 @@ class Game:
         return self.turn > LAST_TURN
 
     def dice_state(self, i):
-        return self.held[i], self.dice[i] == 0, self.dice[i]
+        return self.held[i], self.dice[i] == NOT_ROLLED, self.dice[i]
 
     def current_state(self, category):
         return self.rolls < STARTTING_ROLLS, self.scores, category in self.scores
