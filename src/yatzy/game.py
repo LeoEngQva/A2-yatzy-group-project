@@ -31,8 +31,8 @@ class Game:
     def new_turn(self):
         self.turn = self.turn + 1
         self.rolls = STARTTING_ROLLS
-        self.held = [False, False, False, False, False]
-        self.dice = [0, 0, 0, 0, 0]
+        self.held = [False] * NUMBER_OF_DICE
+        self.dice = [NOT_ROLLED] * NUMBER_OF_DICE
 
     def roll(self):
         if self.rolls == 0:
