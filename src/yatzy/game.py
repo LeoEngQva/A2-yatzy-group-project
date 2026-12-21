@@ -99,9 +99,9 @@ class Game:
         for category in UPPER_CATEGORIES:
             if category in self.scores:
                 upper += self.scores[category]
-        bonus = upper > BONUS_LIMIT
+        bonus = upper >= BONUS_LIMIT
         if bonus:
-            self.scores["bonus"] = BONUS_SCORE
+            self.scores["Bonus"] = BONUS_SCORE
         return upper, bonus
 
     def calculate_total(self):

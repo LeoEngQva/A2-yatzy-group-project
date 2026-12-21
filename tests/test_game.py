@@ -135,7 +135,7 @@ def test_calculate_upper():
     assert game.calculate_upper() == (105, True)
 
 
-@pytest.mark.xfail(reason="Bug, exactly 63 should give bonus")
+
 def test_calculate_upper_exactly_63_points():
     game = Game()
     for row in range(6):
