@@ -1,79 +1,78 @@
-categories = [
-    "Ones",
-    "Twos",
-    "Threes",
-    "Fours",
-    "Fives",
-    "Sixes",
-    "One pair",
-    "Two pairs",
-    "Three of a kind",
-    "Four of a kind",
-    "Small straight",
-    "Large straight",
-    "Full house",
-    "Chance",
-    "Yatzy",
-]
+CALCULATION_FUNCTIONS = {
+    "Ones": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
+    "Twos": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
+    "Threes": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
+    "Fours": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
+    "Fives": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
+    "Sixes": lambda category, numbers, dice: sum_of_dice_faces(category, numbers),
+    "One pair": lambda category, numbers, dice: pair_calculation(category, numbers),
+    "Two pairs": lambda category, numbers, dice: pair_calculation(category, numbers),
+    "Three of a kind": lambda category, numbers, dice: three_or_four_of_a_kind(category, numbers),
+    "Four of a kind": lambda category, numbers, dice: three_or_four_of_a_kind(category, numbers),
+    "Small straight": lambda category, numbers, dice: straight_calculation(category, numbers),
+    "Large straight": lambda category, numbers, dice: straight_calculation(category, numbers),
+    "Full house": lambda category, numbers, dice: full_house(numbers, dice),
+    "Chance": lambda category, numbers, dice: chance(dice),
+    "Yatzy": lambda category, numbers, dice: yatzy(numbers)
+}
 
+categories = list(CALCULATION_FUNCTIONS.keys())
 
-def score(c, d):  # noqa: C901
+DIE_FACE_VALUE = {
+    "Ones": 1,
+    "Twos": 2,
+    "Threes": 3,
+    "Fours": 4,
+    "Fives": 5,
+    "Sixes": 6
+}
+
+def sum_of_dice_faces(category, numbers):
+    value = DIE_FACE_VALUE[category]
+    return numbers[value] * value
+
+def pair_calculation(category, numbers):
+    pairs = []
+    for value in range(1, 7):
+        if numbers[value] >= 2:
+            pairs.append(value)
+
+    if category == "One pair":
+        return pairs[-1] * 2 if pairs else 0
+    return pairs[-1] * 2 + pairs[-2] * 2 if len(pairs) >= 2 else 0
+
+def three_or_four_of_a_kind(category, numbers):
+    goal = 3 if category == "Three of a kind" else 4
+    for value in range(6, 0, -1):
+        if numbers[value] >= goal:
+            return value * goal
+    return 0
+
+def straight_calculation(category, numbers):
+    start, end, points = (1, 6, 15) if category == "Small straight" else (2, 7, 20)
+    for value in range(start, end):
+        if numbers[value] != 1:
+            return 0
+    return points
+
+def full_house(numbers, dice):
+    if 3 in numbers and 2 in numbers:
+        return sum(dice)
+    return 0
+
+def chance(dice):
+    return sum(dice)
+
+def yatzy(numbers):
+    if 5 in numbers:
+        return 50
+    return 0
+
+def score(category, dice):
     # count the dice
-    n = [0, 0, 0, 0, 0, 0, 0]
-    for x in d:
-        n[x] = n[x] + 1
-    if c == "Ones":
-        return n[1] * 1
-    elif c == "Twos":
-        return n[2] * 2
-    elif c == "Threes":
-        return n[3] * 3
-    elif c == "Fours":
-        return n[4] * 4
-    elif c == "Fives":
-        return n[5] * 5
-    elif c == "Sixes":
-        return n[6] * 6
-    elif c == "One pair":
-        for v in range(1, 7):
-            if n[v] >= 2:
-                return v * 2
-        return 0
-    elif c == "Two pairs":
-        p = []
-        for v in range(1, 7):
-            if n[v] >= 2:
-                p.append(v)
-            if n[v] >= 4:
-                p.append(v)
-        if len(p) >= 2:
-            return p[-1] * 2 + p[-2] * 2
-        return 0
-    elif c == "Three of a kind":
-        for v in range(6, 0, -1):
-            if n[v] >= 3:
-                return v * 3
-        return 0
-    elif c == "Four of a kind":
-        for v in range(6, 0, -1):
-            if n[v] >= 4:
-                return v * 4
-        return 0
-    elif c == "Small straight":
-        if n[1] == 1 and n[2] == 1 and n[3] == 1 and n[4] == 1 and n[5] == 1:
-            return 15
-        return 0
-    elif c == "Large straight":
-        if n[2] == 1 and n[3] == 1 and n[4] == 1 and n[5] == 1 and n[6] == 1:
-            return 20
-        return 0
-    elif c == "Full house":
-        if 3 in n and 2 in n or 5 in n:
-            return sum(d)
-        return 0
-    elif c == "Chance":
-        return sum(d)
-    elif c == "Yatzy":
-        if 5 in n:
-            return 50
-        return 0
+    numbers = [0, 0, 0, 0, 0, 0, 0]
+    for number in dice:
+        numbers[number] += 1
+    points_calculation = CALCULATION_FUNCTIONS[category]
+    return points_calculation(category, numbers, dice)
+
