@@ -10,7 +10,9 @@ class EndScreen(ModalScreen):
 
     BINDINGS = [
         Binding("n", "new", "New game"),
+        Binding("N", "new_game", show=False),
         Binding("q", "quit", "Quit"),
+        Binding("Q", "quit", show=False),
     ]
 
     def __init__(self, total, upper, bonus):

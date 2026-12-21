@@ -35,7 +35,9 @@ class YatzyApp(App):
         Binding("5", "hold(4)", "Hold 5", show=False),
         Binding("enter", "score", "Score"),
         Binding("n", "new_game", "New game"),
+        Binding("N", "new_game", show=False),
         Binding("q", "quit", "Quit"),
+        Binding("Q", "quit", show=False),
     ]
 
     def __init__(self):
