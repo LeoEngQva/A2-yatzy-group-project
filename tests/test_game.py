@@ -44,3 +44,31 @@ def test_that_only_three_rolls_are_allowed():
 
     assert game.roll() == "No rolls left: choose a category and press enter."
     assert game.rolls == 0
+
+
+def test_hold_when_dice_not_rolled():
+    game = Game()
+    assert game.hold(1) == "Roll the dice first."
+
+
+def test_hold_when_dice_rolled():
+    game = Game()
+    game.rolls = 2
+    assert game.hold(2) == ""
+
+
+def test_hold_when_no_rolls_left():
+    game = Game()
+    game.rolls = 0
+
+    assert game.hold(3) == "No rolls left: choose a category."
+
+
+def test_die_gets_held_and_gets_released():
+    game = Game()
+    game.rolls = 2
+    game.hold(1)
+
+    assert game.held[1]
+    game.hold(1)
+    assert not game.held[1]
