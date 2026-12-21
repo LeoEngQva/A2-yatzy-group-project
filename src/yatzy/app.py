@@ -59,7 +59,7 @@ class YatzyApp(App):
         table = self.setup_scorecard()
         table.focus()
         self.msg = "Press space to roll the dice."
-        self.show()
+        self.update_display()
 
     def setup_scorecard(self):
         table = self.query_one(DataTable)
@@ -80,26 +80,26 @@ class YatzyApp(App):
         self.game.new_game()
         self.msg = "A new game. Press space to roll the dice."
         self.query_one(DataTable).move_cursor(row=0)
-        self.show()
+        self.update_display()
 
     def action_new_game(self):
         self.new_game()
 
     def action_roll(self):
         self.msg = self.game.roll()
-        self.show()
+        self.update_display()
 
     def action_hold(self, i):
         # you can only hold after the first roll
         self.msg = self.game.hold(i)
-        self.show()
+        self.update_display()
 
     def action_score(self):
         table = self.query_one(DataTable)
         row = table.cursor_row
         # the rows Sum and Bonus are between the sections
         self.msg = self.game.score(row)
-        self.show()
+        self.update_display()
         if self.game.is_game_over():
             total, upper, bonus = self.game.decide_bonus()
             self.push_screen(EndScreen(total, upper, bonus))
@@ -186,7 +186,7 @@ class YatzyApp(App):
         self.query_one("#info", Static).update(info)
         self.query_one("#status", Static).update(self.msg)
 
-    def show(self):
+    def update_display(self):
         self.show_dice()
         self.show_scorecard()
         self.show_info()
