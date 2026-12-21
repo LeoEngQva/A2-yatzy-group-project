@@ -10,6 +10,8 @@ NOT_ROLLED = 0
 BONUS_LIMIT = 63
 BONUS_SCORE = 50
 LAST_TURN = 15
+UPPER_CATEGORIES = scoring.categories[:6]
+CATEGORIES = scoring.categories
 
 
 
@@ -101,7 +103,7 @@ class Game:
     
     def calculate_upper(self):
         upper = 0
-        for category in scoring.categories[:6]:
+        for category in UPPER_CATEGORIES:
             if category in self.scores:
                 upper += self.scores[category]
         bonus = upper > BONUS_LIMIT
