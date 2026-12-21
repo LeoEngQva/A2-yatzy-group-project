@@ -60,17 +60,11 @@ class Game:
             return ""
 
     def decide_bonus(self):
-        upper = 0
-        for category in scoring.categories[:6]:
-            if category in self.scores:
-                upper = upper + self.scores[category]
-        total = 0
-        for category in self.scores:
-            total = total + self.scores[category]
-        # bonus if 63 or more
-        if upper > BONUS_LIMIT:
-            total = total + BONUS_SCORE
-        return total, upper, upper > BONUS_LIMIT
+       
+        upper, bonus = self.calculate_upper()
+        total = self.calculate_total()
+       
+        return total, upper, bonus
 
     def calculate(self, category):
         points = scoring.score(category, self.dice)
@@ -104,3 +98,19 @@ class Game:
 
     def current_state(self, category):
         return self.rolls < STARTTING_ROLLS, self.scores, category in self.scores
+    
+    def calculate_upper(self):
+        upper = 0
+        for category in scoring.categories[:6]:
+            if category in self.scores:
+                upper += self.scores[category]
+        bonus = upper > BONUS_LIMIT
+        if bonus:
+            self.scores["bonus"] = BONUS_SCORE
+        return upper, bonus
+    
+    def calculate_total(self):
+        total = 0
+        for category in self.scores:
+            total += self.scores[category]
+        return total
