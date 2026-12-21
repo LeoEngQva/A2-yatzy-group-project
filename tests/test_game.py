@@ -1,3 +1,5 @@
+import pytest
+
 from yatzy.game import Game  # change yatzy to your package name
 
 
@@ -72,3 +74,44 @@ def test_die_gets_held_and_gets_released():
     assert game.held[1]
     game.hold(1)
     assert not game.held[1]
+
+
+def test_score_returns_correct_message_if_dice_not_rolled():
+    game = Game()
+
+    assert game.score(1) == "Roll the dice first."
+
+
+@pytest.mark.parametrize("category", [6, 7, 17])
+def test_score_returns_correct_message_if_category_chosen_is_a_sum(category):
+    game = Game()
+
+    assert game.score(category) == "Choose a category, not a sum."
+
+
+def test_score_category_is_already_used():
+    game = Game()
+
+    roll_dice(game, 2, 2, 2, 2, 2)
+    game.score(1)
+    roll_dice(game, 2, 2, 2, 2, 2)
+
+    assert game.score(1) == "Twos is already used. Choose another category."
+
+
+def test_score_can_sacrifice():
+    game = Game()
+
+    roll_dice(game, 2, 2, 2, 2, 2)
+
+    assert game.score(0) == "Ones: 0 points. A sacrifice."
+    assert game.scores["Ones"] == 0
+
+
+def test_score_can_set_scores():
+    game = Game()
+
+    roll_dice(game, 1, 2, 3, 4, 5)
+
+    assert game.score(12) == "Small straight: 15 points."
+    assert game.scores["Small straight"] == 15
