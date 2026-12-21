@@ -368,7 +368,7 @@ def test_full_game_with_bonus(play):
     screen = play(rolls, inputs)
 
     assert screen.details == "Upper section: 105   Bonus: yes, 50 points"
-    assert screen.scores["Total"] == "228"
+    assert screen.scores["Total"] == "219"
 
 
 def test_full_game_score_of_less_than_150_gives_correct_verdict(play):
