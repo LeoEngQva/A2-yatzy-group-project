@@ -343,7 +343,7 @@ def test_that_an_upper_sum_of_63_gives_bonus(play): # Theres a bug in this part,
 
     screen = play(UPPER_ROLLS_63, inputs)
     assert screen.scores["Sum"] == "63"
-    assert screen.scores["Bonus"] == ""
+    assert screen.scores["Bonus"] == "50"
 
 
 def test_full_game_no_bonus(play):
