@@ -6,6 +6,7 @@ from helper import (
     LOWER_ROLLS_PERFECT,
     ROWS,
     ROWS_VALID,
+    UPPER_ROLLS_62,
     UPPER_ROLLS_63,
     UPPER_ROLLS_PERFECT,
     choose,
@@ -406,14 +407,14 @@ def test_full_game_score_between_200_250_gives_correct_verdict(play):
 
 
 def test_full_game_score_between_250_300_gives_correct_verdict(play):
-    rolls = UPPER_ROLLS_63 + LOWER_ROLLS_PERFECT
+    rolls = UPPER_ROLLS_62 + LOWER_ROLLS_PERFECT
     inputs = []
     for category in ROWS_VALID:
         inputs.extend(roll() + choose(category))
 
     screen = play(rolls, inputs)
 
-    assert screen.scores["Total"] == "282"
+    assert screen.scores["Total"] == "281"
     assert screen.verdict == "Very good! The dice liked you."
 
 
