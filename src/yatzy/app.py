@@ -104,7 +104,7 @@ class YatzyApp(App):
             total, upper, bonus = self.game.decide_bonus()
             self.push_screen(EndScreen(total, upper, bonus))
 
-    def on_data_table_row_selected(self, event):
+    def on_data_table_row_selected(self):
         self.action_score()
 
     def show_dice(self):
