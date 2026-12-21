@@ -40,7 +40,7 @@ def pair_calculation(category, numbers):
             pairs.append(value)
 
     if category == "One pair":
-        return pairs[0] * 2 if pairs else 0
+        return pairs[-1] * 2 if pairs else 0
     return pairs[-1] * 2 + pairs[-2] * 2 if len(pairs) >= 2 else 0
 
 def three_or_four_of_a_kind(category, numbers):

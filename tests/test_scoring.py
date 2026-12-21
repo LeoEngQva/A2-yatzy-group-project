@@ -23,15 +23,7 @@ def test_upper_categories(category, dice, expected):
     [
         ("One pair", [1, 2, 3, 4, 5], 0),
         ("One pair", [2, 2, 3, 4, 5], 4),
-        pytest.param(
-            "One pair",
-            [1, 1, 2, 6, 6],
-            12,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="bug: returns the lowest pair instead of highest",
-            ),
-        ),
+        ("One pair", [1, 1, 2, 6, 6], 12),
         ("Two pairs", [1, 1, 4, 5, 6], 0),
         ("Two pairs", [1, 1, 2, 2, 3], 6)
     ]
