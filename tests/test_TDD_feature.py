@@ -2,7 +2,7 @@
 
 import pytest
 
-from helper import hold, roll
+from helper import choose, hold, roll
 
 
 def test_textual_shows_hint_after_first_roll(play):
@@ -20,3 +20,9 @@ def test_hint_does_not_show_before_rolling(play):
     screen = play([1, 1, 1, 1, 1], hold())
 
     assert screen.hint == ""
+
+@pytest.mark.xfail(strict=True, reason="Hint does not change yet")
+def test_hint_changes_after_each_roll_during_same_round(play):
+    screen = play([1, 1, 1, 1, 1, 2, 2, 2, 2, 1,], roll() + roll())
+
+    assert screen.hint == "Hint: Chance gives highest possible score"
