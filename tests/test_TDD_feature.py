@@ -2,7 +2,7 @@
 
 import pytest
 
-from helper import roll
+from helper import hold, roll
 
 
 def test_textual_shows_hint_after_first_roll(play):
@@ -16,8 +16,7 @@ def test_hint_higest_possible_score_is_yatzy(play):
     assert screen.hint == "Hint: Yatzy gives highest possible score"
 
 
-@pytest.mark.xfail(strict=True, reason="Hint text shows before rolling")
 def test_hint_does_not_show_before_rolling(play):
-    screen = play([])
+    screen = play([1, 1, 1, 1, 1], hold())
 
     assert screen.hint == ""

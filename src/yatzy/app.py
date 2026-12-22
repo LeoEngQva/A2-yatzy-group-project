@@ -106,6 +106,7 @@ class YatzyApp(App):
         """Roll the dice that are not being held."""
         self.msg = self.game.roll()
         self.update_display()
+        self.show_hint()
 
     def action_hold(self, i: int) -> None:
         """Toggle the held dice state."""
@@ -219,7 +220,11 @@ class YatzyApp(App):
             )
         self.query_one("#info", Static).update(info)
         self.query_one("#status", Static).update(self.msg)
+
+    def show_hint(self) -> None:
+        """Displays the hint to the player"""
         self.query_one("#hint", Static).update("Hint: Yatzy gives highest possible score")
+
 
     def update_display(self) -> None:
         """Update all game interface elements."""
