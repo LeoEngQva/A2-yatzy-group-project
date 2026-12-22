@@ -115,7 +115,7 @@ class Game:
         highest_category = ""
         for category in scoring.categories:
             points = self.calculate(category)
-            if points > highest_score:
+            if points > highest_score and category not in self.scores:
                 highest_score = points
                 highest_category = category
         return highest_category

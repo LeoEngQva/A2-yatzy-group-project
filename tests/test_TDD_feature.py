@@ -34,7 +34,7 @@ def test_hint_resets_after_scoring(play):
 
     assert screen.hint == ""
 
-@pytest.mark.xfail(strict=True, reason="Hint does pick chosen category")
+
 def test_hint_does_not_show_scored_category(play):
     screen = play([5, 5, 5, 5, 4, 1, 1, 1, 1, 2], roll() + choose("Chance") + roll())
 
