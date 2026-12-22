@@ -109,3 +109,13 @@ class Game:
         for category in self.scores:
             total += self.scores[category]
         return total
+
+    def calculate_highest_score(self):
+        highest_score = 0
+        highest_category = ""
+        for category in scoring.categories:
+            points = self.calculate(category)
+            if points > highest_score:
+                highest_score = points
+                highest_category = category
+        return highest_category

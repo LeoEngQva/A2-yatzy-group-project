@@ -21,7 +21,6 @@ def test_hint_does_not_show_before_rolling(play):
 
     assert screen.hint == ""
 
-@pytest.mark.xfail(strict=True, reason="Hint does not change yet")
 def test_hint_changes_after_each_roll_during_same_round(play):
     screen = play([1, 1, 1, 1, 1, 2, 2, 2, 2, 1,], roll() + roll())
 

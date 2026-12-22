@@ -223,7 +223,8 @@ class YatzyApp(App):
 
     def show_hint(self) -> None:
         """Displays the hint to the player"""
-        self.query_one("#hint", Static).update("Hint: Yatzy gives highest possible score")
+        category = self.game.calculate_highest_score()
+        self.query_one("#hint", Static).update("Hint: " + category + " gives highest possible score")
 
 
     def update_display(self) -> None:
