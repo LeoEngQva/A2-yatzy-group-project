@@ -40,7 +40,7 @@ def test_hint_does_not_show_scored_category(play):
 
     assert screen.hint == "Hint: Ones gives highest possible score"
 
-@pytest.mark.xfail(strict=True, reason="")
+
 def test_hint_does_not_show_when_new_game_start(play):
     screen = play([1, 1, 1, 1, 1], roll() + ["n"])
 

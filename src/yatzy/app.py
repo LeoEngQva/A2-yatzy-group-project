@@ -97,6 +97,7 @@ class YatzyApp(App):
         self.msg = "A new game. Press space to roll the dice."
         self.query_one(DataTable).move_cursor(row=0)
         self.update_display()
+        self.reset_hint()
 
     def action_new_game(self) -> None:
         """Handle the keyboard shortcut for starting a new game."""
