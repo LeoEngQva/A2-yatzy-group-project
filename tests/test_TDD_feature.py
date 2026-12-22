@@ -1,7 +1,5 @@
 """Test for a new feature done TDD"""
 
-import pytest
-
 from helper import choose, hold, roll
 
 
@@ -24,7 +22,7 @@ def test_hint_does_not_show_before_rolling(play):
 
 
 def test_hint_changes_after_each_roll_during_same_round(play):
-    screen = play([1, 1, 1, 1, 1, 2, 2, 2, 2, 1,], roll() + roll())
+    screen = play([1, 1, 1, 1, 1, 2, 2, 2, 2, 1,], roll() + roll())  # fmt: skip
 
     assert screen.hint == "Hint: Chance gives highest possible score"
 
