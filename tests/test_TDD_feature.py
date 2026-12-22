@@ -39,3 +39,9 @@ def test_hint_does_not_show_scored_category(play):
     screen = play([5, 5, 5, 5, 4, 1, 1, 1, 1, 2], roll() + choose("Chance") + roll())
 
     assert screen.hint == "Hint: Ones gives highest possible score"
+
+@pytest.mark.xfail(strict=True, reason="")
+def test_hint_does_not_show_when_new_game_start(play):
+    screen = play([1, 1, 1, 1, 1], roll() + ["n"])
+
+    assert screen.hint == ""
