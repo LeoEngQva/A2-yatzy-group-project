@@ -10,7 +10,6 @@ def test_textual_shows_hint_after_first_roll(play):
 
     assert screen.hint.startswith("Hint")
 
-@pytest.mark.xfail(strict=True, reason="Hint not implemented")
 def test_hint_higest_possible_score_is_yatzy(play):
     screen = play([6, 6, 6, 6, 6], roll())
 

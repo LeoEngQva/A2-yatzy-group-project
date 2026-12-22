@@ -219,7 +219,7 @@ class YatzyApp(App):
             )
         self.query_one("#info", Static).update(info)
         self.query_one("#status", Static).update(self.msg)
-        self.query_one("#hint", Static).update("Hint:")
+        self.query_one("#hint", Static).update("Hint: Yatzy gives highest possible score")
 
     def update_display(self) -> None:
         """Update all game interface elements."""
