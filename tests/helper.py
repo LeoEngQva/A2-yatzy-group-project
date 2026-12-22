@@ -111,6 +111,7 @@ class Screen:
     held: list[bool]  # which of the dice are held
     info: str  # the line with the round and the rolls left
     status: str  # the message to the player
+    hint: str  # the hint message to the player
     final: str | None = None  # the end screen: the final score, or None while the game goes on
     details: str | None = None  # the end screen: the upper section and the bonus
     verdict: str | None = None  # the end screen: what the game says about the score
@@ -177,6 +178,7 @@ async def _drive(keys: list[str]) -> Screen:
             held=["HELD" in die for die in dice],
             info=str(app.query_one("#info", Static).content),
             status=str(app.query_one("#status", Static).content),
+            hint=str(app.query_one("#hint", Static).content),
         )
         if app.screen.id == "end":
             for key in END:

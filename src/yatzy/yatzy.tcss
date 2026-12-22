@@ -33,6 +33,12 @@ Screen {
     margin: 1 0 0 0;
 }
 
+#hint {
+    height: 3;
+    content-align: center middle;
+    margin: 1 0;
+}
+
 #status {
     height: 3;
     content-align: center middle;

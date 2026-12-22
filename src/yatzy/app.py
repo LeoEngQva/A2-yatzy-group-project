@@ -60,6 +60,7 @@ class YatzyApp(App):
                         yield Static(id="die" + str(i), classes="die")
                 yield Static(id="info")
                 yield Static(id="status")
+                yield Static(id="hint")
             yield DataTable(id="scorecard", cursor_type="row", zebra_stripes=True)
         yield Footer()
 
@@ -218,6 +219,7 @@ class YatzyApp(App):
             )
         self.query_one("#info", Static).update(info)
         self.query_one("#status", Static).update(self.msg)
+        self.query_one("#hint", Static).update("Hint:")
 
     def update_display(self) -> None:
         """Update all game interface elements."""
