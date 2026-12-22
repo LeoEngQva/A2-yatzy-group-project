@@ -121,6 +121,7 @@ class YatzyApp(App):
         # the rows Sum and Bonus are between the sections
         self.msg = self.game.score(row)
         self.update_display()
+        self.reset_hint()
         if self.game.is_game_over():
             total, upper, bonus = self.game.decide_bonus()
             self.push_screen(EndScreen(total, upper, bonus))
@@ -226,6 +227,9 @@ class YatzyApp(App):
         category = self.game.calculate_highest_score()
         self.query_one("#hint", Static).update("Hint: " + category + " gives highest possible score")
 
+    def reset_hint(self) -> None:
+        """Resets the hint"""
+        self.query_one("#hint", Static).update("")
 
     def update_display(self) -> None:
         """Update all game interface elements."""

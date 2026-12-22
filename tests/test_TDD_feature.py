@@ -28,7 +28,7 @@ def test_hint_changes_after_each_roll_during_same_round(play):
 
     assert screen.hint == "Hint: Chance gives highest possible score"
 
-@pytest.mark.xfail(strict=True, reason="Hint does not reset after choosing yet")
+
 def test_hint_resets_after_scoring(play):
     screen = play([1, 2, 3, 3, 4], roll() + choose("Ones"))
 
